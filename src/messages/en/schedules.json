@@ -1,0 +1,117 @@
+{
+  "stats": {
+    "active": "Active schedules",
+    "next": "Next run",
+    "nextWithHost": "Next run · {host}",
+    "paused": "Paused after failures",
+    "used": "Schedules used"
+  },
+  "list": {
+    "title": "Schedules",
+    "new": "New schedule",
+    "limit": "You can have up to {limit} schedules. Delete one to add another."
+  },
+  "empty": {
+    "title": "No schedules yet",
+    "description": "Run scans automatically every day, week or month and get alerted when something new shows up."
+  },
+  "table": {
+    "target": "Target",
+    "schedule": "Schedule",
+    "lastRun": "Last run",
+    "status": "Status",
+    "actions": "Actions"
+  },
+  "scanOf": "{type} scan",
+  "next": "Next: {when}",
+  "paused": "Paused",
+  "active": "Active",
+  "notRun": "Not run yet",
+  "lastFindings": "{count, plural, one {# finding} other {# findings}}",
+  "runStatus": {
+    "Completed": "Completed",
+    "Failed": "Failed"
+  },
+  "pausedReasons": {
+    "FAILED_RUNS": "Paused after 3 failed runs. The target was unreachable."
+  },
+  "frequencyText": {
+    "Daily": "Daily · {time}",
+    "Weekly": "Weekly · {day} {time}",
+    "Monthly": "Monthly · day {day}, {time}"
+  },
+  "aria": {
+    "pause": "Pause schedule for {host}",
+    "resume": "Resume schedule for {host}",
+    "run": "Run {host} now",
+    "edit": "Edit schedule for {host}",
+    "delete": "Delete schedule for {host}"
+  },
+  "tooltips": {
+    "run": "Run now",
+    "edit": "Edit",
+    "delete": "Delete"
+  },
+  "toasts": {
+    "resumed": "Schedule resumed. Next run {when}",
+    "paused": "Schedule paused",
+    "queued": "Scan queued for {host}. Track it in Scan History.",
+    "created": "Schedule created. Next run {when}",
+    "updated": "Schedule updated",
+    "deleted": "Schedule deleted"
+  },
+  "rules": {
+    "title": "How scheduled scans work",
+    "verified": "Only verified domains can be scheduled.",
+    "timezone": "Times use your account time zone (Cairo, UTC+2).",
+    "autoPause": "A schedule pauses itself after 3 failed runs, and we email you.",
+    "skip": "If a scan is still running when the next one is due, that run is skipped."
+  },
+  "delete": {
+    "title": "Delete this schedule?",
+    "description": "<b>{host}</b> will no longer be scanned automatically. Scans it already ran stay in Scan History.",
+    "confirm": "Delete schedule"
+  },
+  "form": {
+    "newTitle": "New schedule",
+    "editTitle": "Edit schedule",
+    "target": "Target",
+    "verifiedOnly": "Only verified domains are listed.",
+    "verifyAnother": "Verify another domain",
+    "scanType": "Scan type",
+    "deepNote": "Deep scans can take up to an hour. Pick a quiet time.",
+    "repeats": "Repeats",
+    "on": "On",
+    "dayN": "Day {day}",
+    "time": "Time",
+    "timezone": "Your account time zone: Cairo (UTC+2).",
+    "save": "Save schedule",
+    "frequency": {
+      "Daily": "Every day",
+      "Weekly": "Every week",
+      "Monthly": "Every month"
+    },
+    "notify": {
+      "done": "Email me when a run finishes",
+      "alert": "Alert me about new Critical or High findings",
+      "alertSub": "Sent right away, not at the end of the run.",
+      "cmp": "Compare with the previous run",
+      "cmpSub": "Adds a summary of what changed."
+    },
+    "errors": {
+      "unverified": "This domain is not verified yet.",
+      "limit": "You can have up to {limit} schedules. Delete one to add another.",
+      "duplicate": "You already have a schedule like this.",
+      "generic": "Could not save the schedule. Try again."
+    }
+  },
+  "edit": {
+    "notFoundTitle": "Schedule not found",
+    "notFoundDescription": "It may have been deleted.",
+    "back": "Back to schedules"
+  },
+  "loadError": {
+    "title": "Couldn't load schedules",
+    "description": "Something went wrong while fetching your schedules."
+  }
+}

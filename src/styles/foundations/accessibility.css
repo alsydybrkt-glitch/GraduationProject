@@ -1,0 +1,17 @@
+/* Accessibility foundations: visible focus, reduced motion. */
+@layer base {
+  :where(:focus-visible) {
+    outline: var(--focus-ring-width) solid var(--ring);
+    outline-offset: var(--focus-ring-offset);
+  }
+  :where(input, textarea, select):focus-visible { outline-offset: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto !important; }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

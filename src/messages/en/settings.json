@@ -1,0 +1,133 @@
+{
+  "tabs": {
+    "general": "General",
+    "security": "Security",
+    "notifications": "Notifications",
+    "scanprefs": "Scan Preferences",
+    "api": "API & Integrations",
+    "billing": "Plan & Billing"
+  },
+  "tabsLabel": "Settings sections",
+  "panelTitle": "{section} Settings",
+  "panelDescription": {
+    "general": "Configure your general preferences.",
+    "security": "Configure your security preferences.",
+    "notifications": "Configure your notification preferences.",
+    "scanprefs": "Configure your scan preferences.",
+    "api": "Configure your API and integration preferences.",
+    "billing": "Manage your plan and billing."
+  },
+  "general": {
+    "theme": {
+      "title": "Theme",
+      "description": "Choose the application appearance.",
+      "Dark": "Dark",
+      "Light": "Light",
+      "System": "System",
+      "onlyDark": "Only the dark theme is available in this version"
+    },
+    "language": {
+      "title": "Language",
+      "description": "Select your preferred language."
+    },
+    "timezone": {
+      "title": "Time Zone",
+      "description": "Set your local time zone.",
+      "label": "Time zone",
+      "options": {
+        "Africa/Cairo": "(UTC+02:00) Cairo",
+        "Europe/London": "(UTC+00:00) London",
+        "America/New_York": "(UTC-05:00) New York"
+      }
+    },
+    "dateFormat": {
+      "title": "Date Format",
+      "description": "Choose how dates are displayed.",
+      "label": "Date format"
+    }
+  },
+  "security": {
+    "password": {
+      "title": "Password",
+      "description": "Last changed 3 months ago.",
+      "change": "Change",
+      "toast": "Password change is not part of this version"
+    },
+    "twoFactor": {
+      "title": "Two-factor authentication",
+      "description": "Add a code from an authenticator app."
+    },
+    "sessions": {
+      "title": "Active sessions",
+      "description": "{count, plural, one {# device is} other {# devices are}} signed in.",
+      "signOut": "Sign out others",
+      "done": "Other sessions signed out"
+    }
+  },
+  "notifications": {
+    "completed": {
+      "title": "Scan completed",
+      "description": "Email me when a scan finishes."
+    },
+    "critical": {
+      "title": "Critical findings",
+      "description": "Alert me right away about critical issues."
+    },
+    "weekly": {
+      "title": "Weekly summary",
+      "description": "A digest of your scans every Monday."
+    }
+  },
+  "scanprefs": {
+    "defaultType": {
+      "title": "Default scan type",
+      "description": "Used when you open New Scan.",
+      "label": "Default scan type",
+      "options": {
+        "Quick": "Quick Scan",
+        "Standard": "Standard Scan",
+        "Deep": "Deep Scan"
+      }
+    },
+    "ai": {
+      "title": "AI-powered analysis",
+      "description": "Turn on by default for new scans."
+    },
+    "destructive": {
+      "title": "Block destructive tests",
+      "description": "Always on. Cannot be turned off."
+    }
+  },
+  "api": {
+    "key": {
+      "title": "API key",
+      "description": "Use the key to start scans from your CI.",
+      "regenerate": "Regenerate",
+      "done": "Key regenerated"
+    },
+    "github": {
+      "title": "GitHub",
+      "description": "Open issues for new findings.",
+      "connect": "Connect",
+      "toast": "GitHub is not connected in this version"
+    }
+  },
+  "billing": {
+    "plan": {
+      "title": "Current plan",
+      "description": "Free · basic scanning features.",
+      "upgrade": "Upgrade to Pro",
+      "toast": "Billing is not part of this version"
+    },
+    "payment": {
+      "title": "Payment method",
+      "description": "None on file."
+    }
+  },
+  "actions": {
+    "reset": "Reset to Default",
+    "save": "Save Changes",
+    "saved": "Settings saved",
+    "resetDone": "Settings reset to default"
+  }
+}

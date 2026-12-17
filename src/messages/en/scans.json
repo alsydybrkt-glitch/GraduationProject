@@ -1,0 +1,388 @@
+{
+  "types": {
+    "Quick": "Quick",
+    "Standard": "Standard",
+    "Deep": "Deep"
+  },
+  "typeScan": "{type} Scan",
+  "table": {
+    "id": "#",
+    "target": "Target URL",
+    "type": "Scan Type",
+    "status": "Status",
+    "findings": "Findings",
+    "risk": "Risk Score",
+    "startedAt": "Started At",
+    "actions": "Actions",
+    "labels": {
+      "scan": "Scan",
+      "target": "Target",
+      "type": "Type",
+      "status": "Status",
+      "findings": "Findings",
+      "risk": "Risk Score",
+      "started": "Started",
+      "actions": "Actions"
+    }
+  },
+  "viewScan": "View scan {id}",
+  "downloadReport": "Download report {id}",
+  "reportDownloaded": "Report downloaded",
+  "card": {
+    "findings": "findings",
+    "inProgress": "Scan in progress",
+    "scanning": "Scanning…"
+  },
+  "history": {
+    "loadError": {
+      "title": "Couldn’t load scan history",
+      "description": "Something went wrong while fetching your scans."
+    },
+    "stats": {
+      "total": "Total Scans",
+      "completed": "Completed",
+      "failed": "Failed",
+      "running": "Running"
+    },
+    "title": "Scan History",
+    "export": "Export",
+    "exported": "Scan history exported",
+    "searchPlaceholder": "Search by URL, scan ID, or notes...",
+    "searchLabel": "Search scans",
+    "statusLabel": "Status",
+    "typeLabel": "Scan type",
+    "allStatuses": "All Status",
+    "allTypes": "All Scan Types",
+    "last30": "Last 30 Days",
+    "last30Toast": "Showing scans from the last 30 days",
+    "allTime": "All Time",
+    "empty": {
+      "title": "No scans yet",
+      "description": "Your completed and running scans will appear here."
+    },
+    "overviewEmpty": {
+      "title": "No scan selected",
+      "description": "Choose a scan from the history to see its details."
+    },
+    "noResults": {
+      "title": "No Search Results",
+      "description": "Try a different URL, scan ID or filter."
+    },
+    "showing": "Showing {range} of {total} scans",
+    "onlyFirstPage": "Only the first page of demo data is available",
+    "previous": "Previous",
+    "next": "Next"
+  },
+  "overview": {
+    "title": "Scan Overview",
+    "duration": "Duration: {value}",
+    "findings": "Findings",
+    "riskScore": "Risk Score",
+    "bySeverity": "Findings by Severity",
+    "viewResults": "View Results",
+    "downloadReport": "Download Report",
+    "compare": "Compare with previous",
+    "stillRunning": "This scan is still running.",
+    "unreachable": "This scan could not reach its target.",
+    "viewProgress": "View Progress",
+    "tryAgain": "Try Again"
+  },
+  "wizard": {
+    "steps": {
+      "label": "Scan setup progress",
+      "setup": "Scan Setup",
+      "config": "Configuration",
+      "review": "Review & Start"
+    },
+    "domainVerified": "Domain verified",
+    "paused": "New scans are paused during maintenance.",
+    "started": "Scan Started Successfully",
+    "startFailed": "Could not start the scan. Try again.",
+    "setup": {
+      "title": "Scan Setup",
+      "description": "Enter the target and choose the type of scan.",
+      "targetLabel": "Target URL",
+      "scanType": "Scan Type",
+      "scanOptions": "Scan Options",
+      "types": {
+        "quick": {
+          "title": "Quick Scan",
+          "description": "A fast scan for common vulnerabilities.",
+          "time": "3–5 minutes"
+        },
+        "standard": {
+          "title": "Standard Scan",
+          "description": "A comprehensive scan with broad coverage.",
+          "time": "10–20 minutes"
+        },
+        "deep": {
+          "title": "Deep Scan",
+          "description": "An in-depth scan for maximum coverage.",
+          "time": "30–60 minutes"
+        }
+      },
+      "options": {
+        "owasp": {
+          "title": "OWASP Top 10",
+          "description": "Scan for the most common web risks."
+        },
+        "sub": {
+          "title": "Crawl Subdomains",
+          "description": "Include subdomains in the scan."
+        },
+        "ai": {
+          "title": "AI-Powered Analysis",
+          "description": "Get intelligent findings and fix suggestions."
+        },
+        "auth": {
+          "title": "Authenticated Scan",
+          "description": "Scan logged-in areas (requires credentials)."
+        }
+      },
+      "advanced": "Advanced Configuration",
+      "advancedToast": "Advanced options are in step 2",
+      "continue": "Continue to Configuration"
+    },
+    "config": {
+      "title": "Configuration",
+      "description": "Limit what the scanner can touch for {url}.",
+      "rate": "Request rate",
+      "depth": "Crawl depth",
+      "rateOption": "{count} requests / second",
+      "depthOption": "{count} levels",
+      "safetyTitle": "Safety limits",
+      "safety": {
+        "domain": "Scan stays inside the target domain.",
+        "destructive": "Destructive tests are disabled.",
+        "limits": "Time and resource limit applied per scan.",
+        "internal": "Localhost, internal networks and cloud metadata are blocked."
+      },
+      "credentials": "Credentials",
+      "usernamePlaceholder": "Test account username",
+      "passwordPlaceholder": "Test account password",
+      "username": "Username",
+      "password": "Password",
+      "authorize": "I own this target or have written permission to test it.",
+      "review": "Review"
+    },
+    "review": {
+      "title": "Review & Start",
+      "description": "Check the details before the scan begins.",
+      "rows": {
+        "target": "Target",
+        "type": "Scan type",
+        "owasp": "OWASP Top 10",
+        "sub": "Crawl subdomains",
+        "ai": "AI-powered analysis",
+        "auth": "Authenticated scan",
+        "rate": "Request rate",
+        "depth": "Crawl depth",
+        "authorization": "Authorization"
+      },
+      "typeLabel": {
+        "quick": "Quick Scan (~3–5 minutes)",
+        "standard": "Standard Scan (~10–20 minutes)",
+        "deep": "Deep Scan (~30–60 minutes)"
+      },
+      "on": "On",
+      "off": "Off",
+      "confirmed": "Confirmed",
+      "start": "Start Scan"
+    },
+    "ownership": {
+      "title": "Verify ownership",
+      "description": "Prove you control <host>{hostname}</host> before scanning it. This domain is not verified yet.",
+      "methodLabel": "Verification method",
+      "methods": {
+        "dns": "DNS record",
+        "file": "File",
+        "meta": "Meta tag"
+      },
+      "stepAdd": "Add the record below {where}",
+      "stepWait": "Wait a moment, then press Check now.",
+      "where": {
+        "dns": "at your DNS provider.",
+        "file": "as a file on your site.",
+        "meta": "to your home page."
+      },
+      "rows": {
+        "type": "Type",
+        "name": "Name",
+        "value": "Value",
+        "url": "URL",
+        "fileContent": "File content",
+        "metaHead": "Add inside the head section of your home page"
+      },
+      "copyValue": "Copy value",
+      "copied": "Copied",
+      "copyUnavailable": "Copy is not available in this browser",
+      "status": "Status",
+      "statuses": {
+        "pending": "Pending",
+        "failed": "Failed",
+        "verified": "Verified",
+        "unverified": "Unverified"
+      },
+      "errorDns": "TXT record not found yet. DNS can take up to an hour.",
+      "errorOther": "We could not find the verification token.",
+      "note": "Verification covers the domain and its subdomains and is re-checked every 90 days.",
+      "check": "Check now"
+    },
+    "info": {
+      "title": "About Web Scanning",
+      "points": {
+        "detect": "Detects security vulnerabilities in your website.",
+        "owasp": "Follows OWASP industry standards.",
+        "reports": "Provides detailed, actionable reports.",
+        "ai": "AI-powered analysis and fix recommendations."
+      },
+      "tipsTitle": "Tips for Better Results",
+      "tips": {
+        "url": "Use the full URL (e.g., https://yourdomain.com).",
+        "type": "Choose Standard or Deep Scan for a complete analysis.",
+        "sub": "Enable subdomain scanning if you have multiple services.",
+        "auth": "Use Authenticated Scan for protected areas (e.g., admin panel)."
+      }
+    }
+  },
+  "progress": {
+    "breadcrumb": {
+      "scans": "Scans"
+    },
+    "backToHistory": "Back to scan history",
+    "completedToast": "Scan Completed",
+    "title": {
+      "done": "Scan Completed",
+      "running": "Scan in Progress"
+    },
+    "subtitle": {
+      "done": "{count, plural, one {# vulnerability was found} other {# vulnerabilities were found}}. Review the results to see evidence and fixes.",
+      "running": "Analyzing your target for security vulnerabilities..."
+    },
+    "progressLabel": "Scan progress",
+    "elapsed": "Elapsed Time:",
+    "estimated": "Estimated Time:",
+    "stages": {
+      "initialization": "Initialization",
+      "reconnaissance": "Reconnaissance",
+      "scanning": "Scanning",
+      "analysis": "Analysis",
+      "report": "Report"
+    },
+    "stageState": {
+      "done": "Completed",
+      "now": "In Progress",
+      "pending": "Pending"
+    },
+    "logsTitle": "Live Scan Logs",
+    "logsLabel": "Scan log",
+    "runningBadge": "Running",
+    "logs": {
+      "start": "Starting vulnerability scan for {url}",
+      "fetch": "Fetching target information...",
+      "recon": "Reconnaissance completed ({count} endpoints found)",
+      "scanSqli": "Scanning for SQL Injection...",
+      "sqliFound": "SQL Injection: {count} potential issues found",
+      "scanXss": "Scanning for Cross-Site Scripting (XSS)...",
+      "xssFound": "XSS: {count} potential issue found",
+      "scanMisconfig": "Scanning for Security Misconfiguration...",
+      "misconfigFound": "Security Misconfiguration: {count} issues found",
+      "analyze": "Analyzing evidence and classifying severity...",
+      "report": "Report generated"
+    },
+    "details": {
+      "title": "Scan Details",
+      "scanId": "Scan ID",
+      "target": "Target URL",
+      "type": "Scan Type",
+      "startedAt": "Started At",
+      "status": "Status"
+    },
+    "stats": {
+      "title": "Scan Statistics (Live)",
+      "endpoints": "Endpoints Discovered",
+      "potential": "Potential Vulnerabilities",
+      "tests": "Tests Running",
+      "eta": "ETA Remaining"
+    },
+    "happening": {
+      "title": "What’s Happening?",
+      "text": "We are scanning your target for common web vulnerabilities, misconfigurations, and security risks using a combination of industry-standard tools and AI-powered analysis.",
+      "viewResults": "View Results"
+    }
+  },
+  "results": {
+    "loadError": {
+      "title": "Couldn’t load the results",
+      "description": "Something went wrong while fetching this scan."
+    },
+    "breadcrumb": {
+      "history": "Scan History",
+      "results": "Results"
+    },
+    "compare": "Compare",
+    "rescan": "Rescan",
+    "rescanQueued": "Rescan queued",
+    "share": "Share",
+    "shareToast": "Share links are not available yet",
+    "download": "Download Report",
+    "sections": "Result sections",
+    "tabs": {
+      "vulns": "Vulnerabilities ({count})",
+      "eps": "Affected Endpoints ({count})",
+      "surface": "Attack Surface",
+      "ai": "AI Analysis",
+      "rec": "Recommendations"
+    },
+    "summary": {
+      "duration": "Duration: {value}",
+      "scoreLabel": "/10",
+      "level": {
+        "hi": "Multiple critical and high severity vulnerabilities were found. Immediate action is recommended.",
+        "mid": "Several vulnerabilities were found. Plan fixes for the higher severity issues.",
+        "lo": "Few low severity issues were found. Keep monitoring."
+      }
+    },
+    "findings": {
+      "title": "Findings ({count})",
+      "search": "Search findings...",
+      "searchLabel": "Search findings",
+      "allSeverities": "All Severities",
+      "severityToast": "Severity filter is applied in the full product",
+      "noMatch": "No findings match your search.",
+      "showing": "Showing 1–{shown} of {total} findings"
+    },
+    "endpoints": {
+      "title": "Affected Endpoints ({count})",
+      "method": "Method",
+      "endpoint": "Endpoint",
+      "findings": "Findings",
+      "highest": "Highest severity",
+      "severity": "Severity"
+    },
+    "surface": {
+      "endpoints": "Endpoints discovered",
+      "forms": "Forms found",
+      "parameters": "Parameters",
+      "cookies": "Cookies set",
+      "technologies": "Detected technologies",
+      "note": "Outdated versions are listed as informational findings and are not confirmed as exploitable."
+    },
+    "ai": {
+      "title": "AI Analysis",
+      "generated": "Generated explanation",
+      "text": "The most serious problem is the SQL injection on <path>/api/products</path>. An attacker can change the query and read any table, including user records. The stored XSS in comments is the second priority because it runs in every visitor’s browser. The remaining findings are configuration gaps that make both attacks easier to carry out.",
+      "disclaimer": "AI analysis explains scanner results. It is not independent proof that a vulnerability exists. Check the evidence on each finding before acting."
+    },
+    "recommendations": {
+      "title": "Recommendations",
+      "items": [
+        "Fix the SQL injection first: switch /api/products to parameterized queries.",
+        "Encode comment output and add a Content-Security-Policy to stop stored XSS.",
+        "Add HttpOnly, Secure and SameSite flags to the session cookie.",
+        "Remove /server-status, /.env.bak and open directory listings from production.",
+        "Rotate any credential that was exposed, then run a Rescan to confirm the fixes."
+      ]
+    }
+  }
+}

@@ -1,0 +1,215 @@
+{
+  "sections": {
+    "main": "Main",
+    "account": "Account",
+    "admin": "Admin"
+  },
+  "items": {
+    "dashboard": "Dashboard",
+    "newScan": "New Scan",
+    "scanHistory": "Scan History",
+    "schedules": "Schedules",
+    "compare": "Compare Scans",
+    "scanResults": "Scan Results",
+    "reports": "Reports",
+    "vulnerabilities": "Vulnerabilities",
+    "profile": "Profile",
+    "settings": "Settings",
+    "uxStates": "UX States",
+    "adminOverview": "Overview",
+    "users": "Users",
+    "scanMonitor": "Scan monitor",
+    "system": "System",
+    "auditLog": "Audit log"
+  },
+  "mobile": {
+    "home": "Home",
+    "newScan": "New Scan",
+    "history": "History",
+    "results": "Results",
+    "more": "More"
+  },
+  "pages": {
+    "dashboard": {
+      "title": "Dashboard"
+    },
+    "newScan": {
+      "title": "New Scan"
+    },
+    "scanHistory": {
+      "title": "Scan History"
+    },
+    "scanProgress": {
+      "title": "Scan Progress"
+    },
+    "scanResults": {
+      "title": "Scan Results"
+    },
+    "vulnerabilityDetails": {
+      "title": "Vulnerability Details"
+    },
+    "vulnerabilities": {
+      "title": "Vulnerabilities"
+    },
+    "reports": {
+      "title": "Reports"
+    },
+    "schedules": {
+      "title": "Schedules"
+    },
+    "compare": {
+      "title": "Compare"
+    },
+    "profile": {
+      "title": "Profile"
+    },
+    "settings": {
+      "title": "Settings"
+    },
+    "uxStates": {
+      "title": "UX States"
+    },
+    "adminOverview": {
+      "title": "Overview"
+    },
+    "adminUsers": {
+      "title": "Users"
+    },
+    "adminScans": {
+      "title": "Scan monitor"
+    },
+    "adminSystem": {
+      "title": "System"
+    },
+    "adminAudit": {
+      "title": "Audit log"
+    }
+  },
+  "pageTitles": {
+    "login": "Login",
+    "register": "Create account",
+    "forgotPassword": "Forgot password",
+    "resetPassword": "Reset password",
+    "verifyEmail": "Verify email",
+    "newSchedule": "New Schedule",
+    "editSchedule": "Edit Schedule",
+    "forbidden": "Forbidden",
+    "adminOverview": "Admin Overview",
+    "auditLog": "Audit Log",
+    "scanMonitor": "Scan Monitor",
+    "compare": "Compare Scans"
+  },
+  "notifications": {
+    "title": "Notifications",
+    "scanCompleted": {
+      "title": "Scan #{id} completed",
+      "text": "{count, plural, one {# vulnerability found} other {# vulnerabilities found}}"
+    },
+    "criticalFindings": {
+      "title": "{count, plural, one {# critical finding needs attention} other {# critical findings need attention}}",
+      "text": "SQL Injection, Stored XSS"
+    },
+    "scanRunning": {
+      "title": "Scan #{id} is running",
+      "text": "Scanning in progress…"
+    }
+  },
+  "sidebar": {
+    "label": "Main navigation",
+    "quickNavigation": "Quick navigation",
+    "openMenu": "Open menu",
+    "closeMenu": "Close menu",
+    "helpDocs": "Help & Docs",
+    "helpToast": "Docs are not part of the prototype",
+    "proTitle": "Pro Plan",
+    "proText": "Unlock advanced scanning, AI analysis, and more.",
+    "upgrade": "Upgrade Now",
+    "upgradeToast": "Billing is not part of the prototype"
+  },
+  "topbar": {
+    "searchPlaceholder": "Search scans, vulnerabilities...",
+    "search": "Search",
+    "shortcut": "Ctrl + K"
+  },
+  "userMenu": {
+    "profile": "Profile",
+    "settings": "Settings",
+    "adminConsole": "Admin console",
+    "logout": "Logout",
+    "roleAdmin": "Admin",
+    "roleUser": "User",
+    "switchToUser": "Switch to user (prototype)",
+    "switchToAdmin": "Switch to admin (prototype)"
+  },
+  "breadcrumbs": {
+    "label": "Breadcrumb"
+  },
+  "maintenance": {
+    "banner": "IntelliScan is under maintenance. Running scans will resume afterwards. New scans are paused."
+  },
+  "language": {
+    "label": "Language",
+    "switchTo": "Switch language",
+    "selectLanguage": "Select language"
+  },
+  "public": {
+    "links": {
+      "home": "Home",
+      "features": "Features",
+      "how": "How It Works",
+      "use-cases": "Use Cases",
+      "pricing": "Pricing",
+      "docs": "Docs"
+    },
+    "primaryAria": "Primary",
+    "menu": "Menu",
+    "login": "Login",
+    "language": "Language",
+    "getStarted": "Get Started",
+    "note": "Free to start. Scan only what you are allowed to test.",
+    "footer": {
+      "about": "Find, understand and fix security issues in web applications you are authorized to test. Automated scanning, clear severity ratings and AI-written fix guidance.",
+      "chip": "Built for authorized testing",
+      "copyright": "© {year} IntelliScan. All rights reserved.",
+      "authorized": "Scan only targets you are authorized to test.",
+      "backToTop": "Back to top",
+      "notYet": "{label} is not part of the prototype",
+      "socialSoon": "{label} link goes here",
+      "columns": {
+        "product": "Product",
+        "resources": "Resources",
+        "company": "Company",
+        "legal": "Legal"
+      },
+      "links": {
+        "features": "Features",
+        "how": "How It Works",
+        "vulns": "Supported Vulnerabilities",
+        "pricing": "Pricing",
+        "docs": "Documentation",
+        "owasp": "OWASP Top 10",
+        "cwe": "CWE List",
+        "api": "API Reference",
+        "about": "About",
+        "contact": "Contact",
+        "changelog": "Changelog",
+        "terms": "Terms of Service",
+        "privacy": "Privacy Policy",
+        "aup": "Acceptable Use"
+      },
+      "social": {
+        "github": "GitHub",
+        "linkedin": "LinkedIn",
+        "x": "X",
+        "email": "Email"
+      },
+      "newsletter": {
+        "title": "Get security tips",
+        "placeholder": "you@company.com",
+        "subscribe": "Subscribe",
+        "thanks": "Thanks. You are on the list."
+      }
+    }
+  },
+  "skipToContent": "Skip to main content"
+}

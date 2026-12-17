@@ -1,0 +1,114 @@
+/* Light theme. Clean white surfaces, soft gray backgrounds, crimson brand. */
+:root[data-theme="light"] {
+  color-scheme: light;
+
+  --background: #f4f4f6;
+  --foreground: #171827;
+
+  --surface: #ffffff;
+  --surface-foreground: #171827;
+  --surface-raised: #ffffff;
+  --surface-inset: #f0eff3;
+
+  --card: #ffffff;
+  --card-foreground: #171827;
+
+  --popover: #ffffff;
+  --popover-foreground: #171827;
+
+  --sidebar: #1b2032;
+  --sidebar-deep: #151a2a;
+  --sidebar-foreground: #f8f8fb;
+  --sidebar-muted-foreground: #b8bdcc;
+
+  --primary: #c8102e;
+  --primary-bright: #c01830;
+  --primary-edge: #e44958;
+  --primary-deep: #a80d25;
+  --primary-foreground: #ffffff;
+
+  --secondary: #efedf0;
+  --secondary-foreground: #29232a;
+
+  --accent: #fcebed;
+  --accent-foreground: #a80d25;
+
+  --muted: #efedf0;
+  --muted-foreground: #696670;
+
+  --text-strong: #171827;
+  --text-soft: #454451;
+
+  --border: #dedce2;
+  --border-strong: #c8c4cc;
+  --border-danger: #f1c4ca;
+
+  --input: #d9d6dd;
+  --ring: #c01830;
+
+  --glow: rgb(229 27 43 / 0.12);
+  --shimmer: #f0edef;
+
+  --control-off: #d5d1d5;
+  --control-edge: #c5bec3;
+
+  /* Status colors */
+  --success: #10b981;
+  --success-foreground: #ffffff;
+  --success-text: #065f46;
+
+  --warning: #f59e0b;
+  --warning-foreground: #ffffff;
+  --warning-text: #92400e;
+
+  --caution-text: #8a5700;
+
+  --destructive: #dc2626;
+  --destructive-foreground: #ffffff;
+  --destructive-solid: #b91c1c;
+  --destructive-solid-hover: #991b1b;
+  --destructive-edge: #dc2626;
+  --danger-text: #c01830;
+
+  --info: #0ea5e9;
+  --info-foreground: #ffffff;
+  --info-text: #0369a1;
+
+  --card-tint: rgb(200 16 46 / 0.035);
+
+  /* Severity scale */
+  --severity-critical: #b3101c;
+  --severity-high: #e51b2b;
+  --severity-medium: #d97706;
+  --severity-low: #ca8a04;
+  --severity-info: #64748b;
+
+  /* Chart palette */
+  --chart-critical: #c8102e;
+  --chart-high: #e51b2b;
+  --chart-medium: #f59e0b;
+  --chart-low: #eab308;
+  --chart-info: #8a8386;
+
+  --caution-rgb: 202 138 4;
+
+  /* RGB channels */
+  --primary-rgb: 200 16 46;
+  --primary-bright-rgb: 192 24 48;
+
+  --success-rgb: 16 185 129;
+  --warning-rgb: 245 158 11;
+
+  --border-rgb: 233 231 235;
+  --border-strong-rgb: 216 205 209;
+
+  --background-rgb: 250 250 253;
+  --neutral-rgb: 100 100 110;
+
+  --overlay-rgb: 23 24 39;
+  --shadow-rgb: 25 15 20;
+
+  /* Subtle ambient background glow */
+  --body-glow-a: rgb(208 25 45 / 0.03);
+  --body-glow-b: rgb(208 25 45 / 0.015);
+}

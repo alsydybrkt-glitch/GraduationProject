@@ -1,0 +1,186 @@
+{
+  "actions": {
+    "save": "Save",
+    "cancel": "Cancel",
+    "delete": "Delete",
+    "edit": "Edit",
+    "confirm": "Confirm",
+    "back": "Back",
+    "next": "Next",
+    "previous": "Previous",
+    "retry": "Retry",
+    "tryAgain": "Try again",
+    "search": "Search",
+    "filter": "Filter",
+    "sort": "Sort",
+    "close": "Close",
+    "copy": "Copy",
+    "copied": "Copied",
+    "download": "Download",
+    "refresh": "Refresh",
+    "create": "Create",
+    "apply": "Apply",
+    "reset": "Reset",
+    "viewAll": "View all",
+    "submit": "Submit"
+  },
+  "states": {
+    "loading": "Loading…",
+    "loadingLabel": "Loading",
+    "noResults": "No results found",
+    "empty": "Nothing here yet"
+  },
+  "labels": {
+    "status": "Status",
+    "severity": "Severity",
+    "date": "Date",
+    "target": "Target",
+    "type": "Type",
+    "name": "Name",
+    "email": "Email",
+    "password": "Password",
+    "actions": "Actions",
+    "all": "All",
+    "none": "None",
+    "yes": "Yes",
+    "no": "No"
+  },
+  "theme": {
+    "label": "Theme",
+    "selectTheme": "Select a theme",
+    "dark": "Dark",
+    "light": "Light",
+    "system": "System"
+  },
+  "status": {
+    "Queued": "Queued",
+    "Pending": "Pending",
+    "Running": "Running",
+    "Completed": "Completed",
+    "Failed": "Failed"
+  },
+  "severity": {
+    "Critical": "Critical",
+    "High": "High",
+    "Medium": "Medium",
+    "Low": "Low",
+    "Informational": "Informational"
+  },
+  "pagination": {
+    "label": "Pagination",
+    "previous": "Previous page",
+    "next": "Next page",
+    "page": "Page {page}",
+    "showing": "Showing {from}–{to} of {total}"
+  },
+  "meta": {
+    "description": "AI-powered web vulnerability scanner. Find, understand and fix security issues in applications you are authorized to test."
+  },
+  "a11y": {
+    "skipToContent": "Skip to content",
+    "openMenu": "Open menu",
+    "closeMenu": "Close menu"
+  },
+  "risk": {
+    "score": "Risk Score",
+    "aria": "{caption} {score} out of 10"
+  },
+  "findings": "Findings",
+  "noValue": "—",
+  "landing": {
+    "hero": {
+      "badge": "AI-Powered Security Scanner",
+      "title": "Intelligent Web <em>Vulnerability</em> Scanner",
+      "lead": "Scan your web apps, find security flaws, and get AI-written fixes you can act on.",
+      "cta": "Start Free Scan",
+      "highlights": "Highlights",
+      "trust": {
+        "owasp": {
+          "title": "OWASP Top 10",
+          "caption": "Coverage"
+        },
+        "ai": {
+          "title": "AI-Powered",
+          "caption": "Analysis"
+        },
+        "reports": {
+          "title": "Detailed",
+          "caption": "Reports"
+        }
+      },
+      "riskScore": "Risk score",
+      "outOf": "/ 10",
+      "highRisk": "High Risk",
+      "aiFix": "AI fix ready",
+      "demo": "Watch demo",
+      "demoLength": "1 min",
+      "demoToast": "Demo video is not part of the prototype"
+    },
+    "features": {
+      "eyebrow": "Platform overview",
+      "sectionTitle": "Everything you need to <em>secure your web app</em>",
+      "sectionText": "A clear workflow from the first scan to a fix your team can act on.",
+      "cta": "Explore the workflow",
+      "scanning": {
+        "title": "Automated Scanning",
+        "text": "Find vulnerabilities quickly and accurately."
+      },
+      "ai": {
+        "title": "AI-Powered Analysis",
+        "text": "Understand risks and get clear fixes."
+      },
+      "reports": {
+        "title": "Detailed Reports",
+        "text": "Professional, actionable security reports."
+      },
+      "owasp": {
+        "title": "OWASP Coverage",
+        "text": "Detect the most common web security risks."
+      }
+    },
+    "how": {
+      "eyebrow": "The workflow",
+      "cta": "See vulnerability coverage",
+      "title": "How <em>It Works</em>",
+      "subtitle": "Scan your website in three simple steps.",
+      "steps": {
+        "target": {
+          "title": "Enter Target",
+          "text": "Add the URL of your web application."
+        },
+        "scan": {
+          "title": "Run Scan",
+          "text": "Our engine analyzes your site for vulnerabilities."
+        },
+        "results": {
+          "title": "Get Results",
+          "text": "Review findings, risk scores, and AI-powered fix recommendations."
+        }
+      }
+    },
+    "supported": {
+      "eyebrow": "Coverage",
+      "cta": "Start scanning",
+      "panelTitle": "Vulnerability checks",
+      "panelText": "Findings are grouped into a clear, reviewable report.",
+      "title": "Supported <em>Vulnerabilities</em>",
+      "subtitle": "Findings are classified by severity and mapped to CWE and OWASP categories.",
+      "items": {
+        "sqli": "SQL Injection",
+        "reflectedXss": "Reflected XSS",
+        "storedXss": "Stored XSS",
+        "headers": "Security Headers",
+        "cookies": "Insecure Cookies",
+        "files": "Sensitive File Exposure",
+        "listing": "Directory Listing",
+        "traversal": "Path Traversal",
+        "auth": "Authentication Misconfiguration"
+      }
+    },
+    "banner": {
+      "title": "Only scan what you are allowed to test",
+      "text": "IntelliScan blocks localhost, internal networks and cloud metadata addresses, and asks you to confirm authorization before every scan.",
+      "cta": "Create Free Account"
+    }
+  }
+}

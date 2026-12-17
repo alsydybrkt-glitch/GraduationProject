@@ -1,0 +1,16 @@
+
+@layer base {
+  :where(h1, h2, h3, h4) {
+    font-weight: 700;
+    letter-spacing: var(--tracking-tight);
+    text-wrap: balance;
+  }
+  :where(h1) { font-size: var(--text-2xl); line-height: var(--text-2xl--line-height); }
+  :where(h2) { font-size: var(--text-xl); line-height: var(--text-xl--line-height); }
+  :where(h3) { font-size: var(--text-lg); line-height: var(--text-lg--line-height); }
+  :where(h4) { font-size: var(--text-base); line-height: var(--text-base--line-height); }
+  :where(code, kbd, samp, pre) { font-family: var(--font-mono); }
+  /* Technical strings (URLs, IDs, CVSS) stay left-to-right inside RTL text. */
+  :where(code, kbd, samp, .mono) { unicode-bidi: plaintext; }
+  .mono { font-family: var(--font-mono); }
+}

@@ -1,0 +1,31 @@
+{
+  "errors": {
+    "emailRequired": "Email is required.",
+    "emailInvalid": "Invalid email address.",
+    "passwordRequired": "Password is required.",
+    "passwordMin": "Password must be at least 8 characters.",
+    "fullNameRequired": "Full name is required.",
+    "usernameRequired": "Username is required.",
+    "confirmPasswordRequired": "Please confirm your password.",
+    "passwordsMismatch": "Passwords do not match.",
+    "termsRequired": "Accept the Terms of Service to continue.",
+    "codeInvalid": "The code is incorrect or has expired.",
+    "invalid": "This value is not valid.",
+    "urlRequired": "Enter the URL of the web application you want to scan.",
+    "urlInvalid": "Invalid Target URL. Use the full address, for example https://example.com.",
+    "urlProtocol": "Only http:// and https:// targets are supported.",
+    "urlBlocked": "Scanning localhost, internal networks and cloud metadata addresses is blocked.",
+    "authorizationRequired": "Confirm that you are allowed to test this target to continue.",
+    "targetRequired": "Choose a target.",
+    "timeRequired": "Choose a time.",
+    "fullNameShort": "Enter your full name.",
+    "usernameShort": "Username must be at least 3 characters.",
+    "usernameChars": "Use letters, numbers, dots or underscores.",
+    "reasonRequired": "Add a reason. It is saved in the audit log.",
+    "passwordConfirm": "Enter your password to confirm.",
+    "range1to20": "Enter a number from 1 to 20.",
+    "range1to100": "Enter a number from 1 to 100.",
+    "range7to365": "Enter 7 to 365 days.",
+    "range5to120": "Enter 5 to 120 minutes."
+  }
+}

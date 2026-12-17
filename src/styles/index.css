@@ -1,0 +1,16 @@
+/* Styling entry point. Imported once from app/globals.css, after `@import "tailwindcss"`.
+   Order: tokens -> themes -> foundations -> base -> components -> utilities. */
+@import "./foundations/tokens.css";
+@import "./themes/dark.css";
+@import "./themes/light.css";
+@import "./themes/theme.css";
+@import "./foundations/animations.css";
+@import "./foundations/typography.css";
+@import "./foundations/reset.css";
+@import "./foundations/accessibility.css";
+@import "./base/global.css";
+@import "./base/defaults.css";
+@import "./base/scrollbar.css";
+@import "./base/icons.css";
+@import "./base/rtl.css";
+@import "./utilities/custom-utilities.css";

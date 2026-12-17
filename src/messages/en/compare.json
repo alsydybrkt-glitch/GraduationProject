@@ -1,0 +1,99 @@
+{
+  "findings": {
+    "sqlInjection": "SQL Injection",
+    "storedCrossSiteScripting": "Stored Cross-Site Scripting",
+    "authenticationBypass": "Authentication Bypass",
+    "hardcodedCredentialsInJavascript": "Hardcoded Credentials in JavaScript",
+    "osCommandInjection": "OS Command Injection",
+    "unrestrictedFileUpload": "Unrestricted File Upload",
+    "serverSideRequestForgery": "Server-Side Request Forgery",
+    "insecureDeserialization": "Insecure Deserialization",
+    "securityMisconfiguration": "Security Misconfiguration",
+    "insecureCookieConfiguration": "Insecure Cookie Configuration",
+    "missingCsrfProtection": "Missing CSRF Protection",
+    "insecureDirectObjectReference": "Insecure Direct Object Reference",
+    "weakJwtSigningSecret": "Weak JWT Signing Secret",
+    "openRedirect": "Open Redirect",
+    "permissiveCorsPolicy": "Permissive CORS Policy",
+    "outdatedJquery112": "Outdated jQuery 1.12",
+    "verboseStackTraces": "Verbose Stack Traces",
+    "directoryListingEnabled": "Directory Listing Enabled",
+    "sensitiveFileExposure": "Sensitive File Exposure",
+    "missingHstsHeader": "Missing HSTS Header",
+    "clickjackingNoXFrameOptions": "Clickjacking (no X-Frame-Options)",
+    "weakPasswordPolicy": "Weak Password Policy",
+    "noRateLimitingOnLogin": "No Rate Limiting on Login",
+    "tls10Enabled": "TLS 1.0 Enabled",
+    "noRateLimitingOnApi": "No Rate Limiting on API",
+    "mixedContent": "Mixed Content",
+    "serverVersionDisclosure": "Server Version Disclosure",
+    "missingContentSecurityPolicy": "Missing Content-Security-Policy",
+    "missingReferrerPolicy": "Missing Referrer-Policy",
+    "missingCacheControlOnAccountPages": "Missing Cache-Control on Account Pages",
+    "passwordAutocompleteEnabled": "Password Autocomplete Enabled",
+    "missingPermissionsPolicy": "Missing Permissions-Policy",
+    "robotsTxtRevealsPaths": "robots.txt Reveals Paths",
+    "technologyFingerprinting": "Technology Fingerprinting",
+    "sitemapListsStagingUrl": "Sitemap Lists Staging URL"
+  },
+  "loadError": {
+    "title": "Couldn't load your scans",
+    "description": "Something went wrong while fetching scans to compare."
+  },
+  "compareError": {
+    "title": "Couldn't compare these scans",
+    "description": "Try again in a moment."
+  },
+  "controls": {
+    "target": "Target",
+    "hostOnlyOne": "{host} · only 1 completed scan",
+    "hostMany": "{host} · {count} completed scans",
+    "hint": "Only targets with two or more completed scans can be compared.",
+    "from": "From (earlier scan)",
+    "to": "To (later scan)",
+    "swap": "Swap",
+    "swapAria": "Swap the two scans",
+    "scanLabel": "#{id} · {date} · Risk {risk}"
+  },
+  "samePick": {
+    "title": "Pick two different scans",
+    "description": "Choose an earlier and a later scan of the same target to see what changed."
+  },
+  "reversed": "You are comparing a later scan to an earlier one, so the changes read backwards. Use Swap to see progress over time.",
+  "headline": {
+    "same": "Risk did not change.",
+    "down": "Risk went down from {from} to {to}.",
+    "up": "Risk went up from {from} to {to}."
+  },
+  "summary": "{resolved} resolved, {added} new and {unchanged, plural, one {# unchanged finding} other {# unchanged findings}}.",
+  "summaryCritical": "Review the {count, plural, one {# new Critical finding} other {# new Critical findings}} first.",
+  "stats": {
+    "risk": "Risk score",
+    "total": "Total findings",
+    "new": "New findings",
+    "resolved": "Resolved"
+  },
+  "breakdown": "Severity breakdown",
+  "findingsTitle": "Findings",
+  "export": "Export",
+  "exported": "Comparison exported",
+  "tabs": {
+    "new": "New",
+    "resolved": "Resolved",
+    "unchanged": "Unchanged"
+  },
+  "empty": {
+    "new": {
+      "title": "No new findings",
+      "description": "Nothing new appeared between these two scans."
+    },
+    "resolved": {
+      "title": "Nothing resolved",
+      "description": "No finding from #{from} is gone in #{to}."
+    },
+    "unchanged": {
+      "title": "Nothing carried over",
+      "description": "Every finding changed between these scans."
+    }
+  }
+}

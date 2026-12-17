@@ -1,0 +1,209 @@
+{
+  "UNAUTHORIZED": "You need to sign in to continue.",
+  "FORBIDDEN": "You don’t have access to this.",
+  "NOT_FOUND": "We can’t find that.",
+  "SERVER_ERROR": "Something went wrong on our side. Try again in a moment.",
+  "NETWORK_ERROR": "No connection. Check your internet and try again.",
+  "SESSION_EXPIRED": "Your session expired. Sign in again to continue.",
+  "RATE_LIMITED": "Too many attempts. Try again in a moment.",
+  "SCAN_FAILED": "The scan failed. Try starting it again.",
+  "SCAN_NOT_FOUND": "We can’t find that scan.",
+  "UNKNOWN": "Something went wrong. Try again.",
+  "pages": {
+    "serverError": {
+      "title": "Something went wrong on our side",
+      "description": "We have been notified. Try again in a moment.",
+      "errorId": "Error ID: {id}",
+      "contact": "Contact support"
+    },
+    "notFound": {
+      "title": "We can’t find that page",
+      "description": "The link may be broken, or the page was moved.",
+      "toDashboard": "Go to dashboard",
+      "scanHistory": "Scan history"
+    },
+    "forbidden": {
+      "title": "You don’t have access to this page",
+      "description": "Ask the account owner for permission, or go back to your dashboard.",
+      "toDashboard": "Back to dashboard"
+    },
+    "sessionExpired": {
+      "title": "Your session expired",
+      "description": "For your security you were signed out. Sign in again to continue.",
+      "signIn": "Sign in"
+    }
+  },
+  "network": {
+    "offline": "You’re offline. We’ll reconnect automatically.",
+    "restored": "Back online.",
+    "retry": "Retry"
+  },
+  "uxStates": {
+    "groups": "State groups",
+    "when": "When:",
+    "tabs": {
+      "loading": "Loading",
+      "empty": "Empty",
+      "error": "Errors",
+      "net": "Network & limits",
+      "page": "Full pages"
+    },
+    "loading": {
+      "skeletonCards": {
+        "title": "Skeleton: stat cards",
+        "when": "First visit to Dashboard and Profile.",
+        "note": "Show after 300 ms. Keep the real layout size so nothing jumps. Give up after 8 s and show the load error."
+      },
+      "skeletonList": {
+        "title": "Skeleton: list rows",
+        "when": "Scan History, Vulnerabilities, Reports.",
+        "note": "Skeletons respect reduced motion (no shimmer)."
+      },
+      "button": {
+        "title": "Button loading",
+        "when": "After pressing Start Scan, Check now, Save.",
+        "note": "Disable the button, keep its width, and keep the label in the progressive form.",
+        "starting": "Starting scan…",
+        "checking": "Checking…"
+      },
+      "refresh": {
+        "title": "Inline refresh",
+        "when": "Pull to refresh on mobile, refresh icon on web.",
+        "note": "Never block the page; update numbers in place.",
+        "text": "Updating scan status…"
+      }
+    },
+    "empty": {
+      "first": {
+        "title": "First use",
+        "when": "Dashboard with no scans yet.",
+        "name": "No scans yet",
+        "text": "Start your first scan to see your security overview here.",
+        "action": "New Scan"
+      },
+      "search": {
+        "title": "No search results",
+        "when": "Scan History search or filter has no match.",
+        "name": "No scans found",
+        "text": "Try a different search or clear the filters.",
+        "action": "Clear filters",
+        "toast": "Filters cleared"
+      },
+      "clean": {
+        "title": "No vulnerabilities (good news)",
+        "when": "A completed scan with zero findings.",
+        "name": "No vulnerabilities found",
+        "text": "This scan did not detect any issues. Scan again after your next release.",
+        "action": "Scan again"
+      },
+      "reports": {
+        "title": "No reports",
+        "when": "Reports before any scan completes.",
+        "name": "No reports yet",
+        "text": "Reports appear here after a scan completes.",
+        "action": "Start a scan"
+      },
+      "domains": {
+        "title": "No verified domains",
+        "when": "Settings, Verified domains.",
+        "name": "No verified domains",
+        "text": "Verify a domain to start scanning it.",
+        "action": "Verify a domain"
+      },
+      "notifications": {
+        "title": "Notifications",
+        "when": "Empty notification list.",
+        "name": "You’re all caught up",
+        "text": "New alerts will show up here."
+      }
+    },
+    "error": {
+      "load": {
+        "title": "Load failed",
+        "when": "A page cannot load its data.",
+        "note": "Keep the page title and navigation; replace only the failed area.",
+        "name": "We couldn’t load your scans",
+        "text": "Check your connection and try again.",
+        "retrying": "Retrying…"
+      },
+      "partial": {
+        "title": "Partial failure",
+        "when": "One card fails, the rest of the page works.",
+        "note": "Never fail the whole page for one widget.",
+        "card": "Scan Activity",
+        "text": "Couldn’t load this card.",
+        "retry": "Retry"
+      },
+      "form": {
+        "title": "Form error",
+        "when": "Validation fails on submit.",
+        "note": "Message under the field, field outlined in red, focus moves to the first error.",
+        "aria": "Target"
+      },
+      "scan": {
+        "title": "Scan failed",
+        "when": "A scan ends with Failed.",
+        "name": "The target did not respond",
+        "text": "We couldn’t reach {host} before the timeout. Check that the site is online.",
+        "retry": "Retry scan",
+        "edit": "Edit target",
+        "restarted": "Scan restarted"
+      },
+      "report": {
+        "title": "Report failed",
+        "when": "PDF generation fails.",
+        "name": "We couldn’t generate this report",
+        "text": "Your scan data is safe. Try again in a moment.",
+        "toast": "Generating…"
+      },
+      "forbidden": {
+        "title": "No permission (403)",
+        "when": "The user opens something they do not own.",
+        "name": "You don’t have access",
+        "text": "Ask the account owner for permission.",
+        "action": "Back to dashboard"
+      }
+    },
+    "net": {
+      "offline": {
+        "title": "Offline banner",
+        "when": "The device loses connection.",
+        "note": "The banner is global and slides from the top. While offline, buttons that need the network (Start scan, Check now) show “No connection” instead of failing silently.",
+        "simulate": "Simulate offline",
+        "back": "Back online"
+      },
+      "rate": {
+        "title": "Rate limit",
+        "when": "Too many reset, code or login requests.",
+        "note": "Live countdown, button disabled until it ends.",
+        "wait": "Too many attempts. Try again in {clock}.",
+        "ready": "You can try again now.",
+        "protects": "This protects your account.",
+        "retry": "Try again"
+      },
+      "session": {
+        "title": "Session expiring",
+        "when": "2 minutes before an idle sign-out.",
+        "note": "Focus is trapped in the dialog; Escape does not dismiss it.",
+        "heading": "You’ll be signed out in {clock}",
+        "text": "You’ve been inactive. Stay signed in to keep your session.",
+        "stay": "Stay signed in",
+        "extended": "Session extended",
+        "out": "Sign out"
+      },
+      "maintenance": {
+        "title": "Maintenance",
+        "when": "Planned downtime.",
+        "note": "Persistent top banner; new scans are disabled.",
+        "text": "IntelliScan is under maintenance. Running scans will resume afterwards."
+      }
+    },
+    "pages": {
+      "notFound": "Page not found",
+      "serverError": "Server error",
+      "sessionExpired": "Session expired",
+      "noAccess": "No access",
+      "open": "Open the full page"
+    }
+  }
+}

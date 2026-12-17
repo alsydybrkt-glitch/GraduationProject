@@ -1,0 +1,93 @@
+/* Dark theme (default). Near-black ground, burgundy surfaces, crimson brand. Values match the original prototype. */
+:root,
+:root[data-theme="dark"] {
+  color-scheme: dark;
+
+  --background: #0d090b;
+  --foreground: #f5f3f3;
+  --surface: #1a1013;
+  --surface-foreground: #f5f3f3;
+  --surface-raised: #2a1a1f;
+  --surface-inset: #150a0d;
+  --card: #1a1013;
+  --card-foreground: #f5f3f3;
+  --popover: #1a1013;
+  --popover-foreground: #f5f3f3;
+  --sidebar: #170b0e;
+  --sidebar-deep: #120709;
+  --sidebar-foreground: var(--foreground);
+  --sidebar-muted-foreground: var(--muted-foreground);
+
+  --primary: #e51b2b;
+  --primary-bright: #ff343f;
+  --primary-edge: #ff5a63;
+  --primary-deep: #c4121f;
+  --primary-foreground: #ffffff;
+  --secondary: #21141a;
+  --secondary-foreground: #f5f3f3;
+  --accent: #271a1f;
+  --accent-foreground: #f5f3f3;
+
+  --muted: #21141a;
+  --muted-foreground: #a9a1a3;
+  --text-strong: #ffffff;
+  --text-soft: #e6dfe0;
+  --border: #382126;
+  --border-strong: #6a3039;
+  --border-danger: #7a2630;
+  --input: #382126;
+  --ring: #ff343f;
+  --glow: rgb(229 27 43 / 0.35);
+  --card-tint: rgb(229 27 43 / 0.07);
+  --shimmer: #3d2830;
+  --control-off: #4a3a3e;
+  --control-edge: #5a4a4e;
+
+  /* status (never brand): success=green, warning=amber, destructive=red, info=sky */
+  --success: #10b981;
+  --success-foreground: #04150f;
+  --success-text: #34d399;
+  --warning: #f59e0b;
+  --warning-foreground: #1c1208;
+  --warning-text: #fbbf24;
+  --caution-text: #facc15;
+  --destructive: #ff343f;
+  --destructive-foreground: #1a0507;
+  --destructive-solid: #7a1019;
+  --destructive-solid-hover: #951621;
+  --destructive-edge: #c4222f;
+  --danger-text: #ff6b73;
+  --info: #38bdf8;
+  --info-foreground: #06202e;
+  --info-text: #7dd3fc;
+
+  /* severity scale (used by SeverityBadge, charts, risk score) */
+  --severity-critical: #b3101c;
+  --severity-high: #ff343f;
+  --severity-medium: #f59e0b;
+  --severity-low: #eab308;
+  --severity-info: #8a8386;
+
+  /* channel triplets so overlays/tints can be written rgb(var(--x-rgb) / alpha) in both themes */
+  /* chart palette (SVG fills, bars, donut): solid versions of the severity scale */
+  --chart-critical: #e51b2b;
+  --chart-high: #ff5a63;
+  --chart-medium: #f59e0b;
+  --chart-low: #eab308;
+  --chart-info: #8a8386;
+  --caution-rgb: 234 179 8;
+
+  --primary-rgb: 229 27 43;
+  --primary-bright-rgb: 255 52 63;
+  --success-rgb: 16 185 129;
+  --warning-rgb: 245 158 11;
+  --border-rgb: 56 33 38;
+  --border-strong-rgb: 106 48 57;
+  --background-rgb: 13 9 11;
+  --neutral-rgb: 138 131 134;
+  --overlay-rgb: 255 255 255;
+  --shadow-rgb: 0 0 0;
+
+  --body-glow-a: rgb(229 27 43 / 0.14);
+  --body-glow-b: rgb(229 27 43 / 0.08);
+}

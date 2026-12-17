@@ -1,0 +1,55 @@
+import type { Schedule } from "@/features/schedules/types/schedule.types";
+
+const notify = { done: true, alert: true, cmp: true };
+
+export const MOCK_SCHEDULES: Schedule[] = [
+  {
+    id: "1",
+    host: "example.com",
+    type: "Standard",
+    frequency: "Weekly",
+    dayOfWeek: 1,
+    dayOfMonth: 1,
+    time: "02:00",
+    active: true,
+    last: { status: "Completed", findings: 28, when: "2025-01-20T02:00:00Z" },
+    notify,
+  },
+  {
+    id: "2",
+    host: "demo-app.com",
+    type: "Deep",
+    frequency: "Monthly",
+    dayOfWeek: 1,
+    dayOfMonth: 1,
+    time: "03:00",
+    active: true,
+    last: { status: "Completed", findings: 5, when: "2025-01-01T03:00:00Z" },
+    notify,
+  },
+  {
+    id: "3",
+    host: "shop-demo.com",
+    type: "Quick",
+    frequency: "Daily",
+    dayOfWeek: 1,
+    dayOfMonth: 1,
+    time: "06:00",
+    active: true,
+    last: { status: "Completed", findings: 4, when: "2025-01-20T06:00:00Z" },
+    notify: { ...notify, done: false },
+  },
+  {
+    id: "4",
+    host: "staging.site",
+    type: "Standard",
+    frequency: "Weekly",
+    dayOfWeek: 5,
+    dayOfMonth: 1,
+    time: "22:00",
+    active: false,
+    pausedReason: "FAILED_RUNS",
+    last: { status: "Failed", findings: null, when: "2025-01-17T22:00:00Z" },
+    notify,
+  },
+];

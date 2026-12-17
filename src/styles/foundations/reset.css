@@ -1,0 +1,10 @@
+/* Minimal reset on top of Tailwind preflight. Preflight already handles box-sizing and button/heading margins;
+   this only keeps behaviour the prototype relied on. */
+@layer base {
+  :where(button) { cursor: pointer; font: inherit; color: inherit; }
+  :where(button:disabled) { cursor: not-allowed; }
+  :where(a) { color: inherit; text-decoration: none; }
+  /* Preflight makes svg display:block; the prototype icons are inline. */
+  :where(svg.ico) { display: inline-block; }
+  :where(h1, h2, h3, h4, p) { margin: 0; }
+}

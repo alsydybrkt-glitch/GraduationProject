@@ -1,0 +1,34 @@
+/* Document-level defaults. */
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    background-color: var(--background);
+    color: var(--foreground);
+    font-family: var(--font-sans);
+    font-size: var(--text-base);
+    line-height: 1.45;
+    margin: 0;
+    padding-block: 16px;
+    padding-left: max(var(--gut), env(safe-area-inset-left, 0px));
+    padding-right: max(var(--gut), env(safe-area-inset-right, 0px));
+    background-image: radial-gradient(900px 500px at 85% -10%, var(--body-glow-a), transparent 60%), radial-gradient(700px 500px at 0% 100%, var(--body-glow-b), transparent 60%);
+    background-attachment: fixed;
+  }
+
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0 0 auto;
+    height: env(safe-area-inset-top, 0px);
+    z-index: 10;
+    background: var(--background);
+  }
+  @media (max-width: 640px) {
+    body { padding-block: 10px; }
+  }
+
+  :where(#home, #features, #how, #use-cases, #pricing, #docs) { scroll-margin-top: 92px; }
+}

@@ -1,0 +1,164 @@
+{
+  "types": {
+    "SQL_INJECTION": "SQL Injection",
+    "XSS": "Cross-Site Scripting (XSS)",
+    "REFLECTED_XSS": "Reflected XSS",
+    "SECURITY_HEADERS": "Security Headers",
+    "SENSITIVE_FILE_EXPOSURE": "Sensitive File Exposure",
+    "AUTH_MISCONFIGURATION": "Authentication Misconfiguration",
+    "SECURITY_MISCONFIGURATION": "Security Misconfiguration",
+    "INSECURE_COOKIE": "Insecure Cookie Configuration",
+    "DIRECTORY_LISTING": "Directory Listing Enabled",
+    "INFORMATION_DISCLOSURE": "Information Disclosure"
+  },
+  "owaspCategories": {
+    "A01": "Broken Access Control",
+    "A02": "Cryptographic Failures",
+    "A03": "Injection",
+    "A04": "Insecure Design",
+    "A05": "Security Misconfiguration",
+    "A06": "Vulnerable and Outdated Components",
+    "A07": "Identification and Authentication Failures",
+    "A08": "Software and Data Integrity Failures",
+    "A09": "Security Logging and Monitoring Failures",
+    "A10": "Server-Side Request Forgery"
+  },
+  "catalog": {
+    "SQL_INJECTION": {
+      "summary": "Allows attackers to execute arbitrary SQL commands.",
+      "description": "Allows attackers to execute arbitrary SQL commands on the database, which can lead to data theft, modification, or full system compromise.",
+      "cause": "The `id` parameter is not properly sanitized, allowing an attacker to inject malicious SQL code into the database query.",
+      "evidence": "→ Returns all products (unexpected)",
+      "impact": [
+        "Read, modify, or delete data from the database.",
+        "Access sensitive information (users, passwords, orders, etc.).",
+        "Potential full system compromise in some cases."
+      ],
+      "remediation": [
+        "Use parameterized queries (prepared statements).",
+        "Validate and sanitize all user inputs.",
+        "Use an ORM/ODM with built-in protection (e.g., Prisma, Mongoose).",
+        "Apply the principle of least privilege for database accounts."
+      ]
+    },
+    "XSS": {
+      "summary": "Stored XSS in user input field.",
+      "description": "Script content submitted in a comment is stored and executed in the browser of every visitor who views it.",
+      "cause": "The `body` field is saved and rendered without output encoding.",
+      "evidence": "→ Payload returned unencoded",
+      "impact": ["Steal session cookies and tokens.", "Perform actions as the victim user.", "Deface pages or redirect users."],
+      "remediation": [
+        "Encode output for the HTML context.",
+        "Sanitize rich text with an allow-list library.",
+        "Set a strict Content-Security-Policy.",
+        "Mark session cookies HttpOnly."
+      ]
+    },
+    "SECURITY_MISCONFIGURATION": {
+      "summary": "Exposes sensitive server information.",
+      "description": "The server status page is reachable without authentication and reveals internal paths, versions, and live requests.",
+      "cause": "The status module is enabled in production and not restricted by IP or credentials.",
+      "evidence": "→ Internal details disclosed",
+      "impact": ["Reveals software versions for targeted attacks.", "Exposes request URLs that may hold tokens."],
+      "remediation": ["Disable the status module in production.", "Restrict it to trusted IP ranges.", "Hide version banners (ServerTokens Prod)."]
+    },
+    "INSECURE_COOKIE": {
+      "summary": "Missing security flags (HttpOnly, Secure).",
+      "description": "The session cookie is issued without the HttpOnly and Secure flags and with no SameSite attribute.",
+      "cause": "Cookie attributes are not configured in the session middleware.",
+      "evidence": "→ No HttpOnly, Secure or SameSite",
+      "impact": ["Cookie readable by injected scripts.", "Cookie can travel over plain HTTP.", "Higher exposure to CSRF."],
+      "remediation": ["Set HttpOnly, Secure and SameSite=Lax (or Strict).", "Serve the whole site over HTTPS.", "Rotate the session ID after login."]
+    },
+    "DIRECTORY_LISTING": {
+      "summary": "Allows browsing of server directories.",
+      "description": "The uploads directory returns an index of every stored file.",
+      "cause": "Auto-indexing is turned on for this path.",
+      "evidence": "→ File index visible",
+      "impact": ["Attackers can discover private files.", "Helps map the application structure."],
+      "remediation": ["Disable auto-indexing (Options -Indexes).", "Add an index file or return 403.", "Move private files outside the web root."]
+    },
+    "SENSITIVE_FILE_EXPOSURE": {
+      "summary": "Exposes configuration or backup files.",
+      "description": "A backup of the environment file can be downloaded by anyone.",
+      "cause": "Backup files are left in the web root during deployment.",
+      "evidence": "→ Secrets exposed (values masked)",
+      "impact": ["Credentials and API keys leak.", "Leads to database or service takeover."],
+      "remediation": ["Remove backup files from the web root.", "Deny dotfiles in the web server config.", "Rotate every exposed secret."]
+    }
+  },
+  "list": {
+    "loadError": {
+      "title": "Couldn’t load vulnerabilities",
+      "description": "Something went wrong while fetching findings."
+    },
+    "title": "All findings",
+    "subtitle": "Scan #{id} · showing {count} of {total}",
+    "columns": {
+      "id": "ID",
+      "name": "Name",
+      "severity": "Severity",
+      "cvss": "CVSS",
+      "cwe": "CWE",
+      "endpoint": "Endpoint",
+      "status": "Status"
+    }
+  },
+  "status": {
+    "open": "Open",
+    "fixed": "Fixed"
+  },
+  "metrics": {
+    "cvssScore": "CVSS Score",
+    "cvssLevel": "CVSS Level",
+    "cweId": "CWE ID",
+    "owasp": "OWASP"
+  },
+  "finding": {
+    "affectedEndpoint": "Affected Endpoint",
+    "evidence": "Evidence (Request Example)",
+    "requestLabel": "Request evidence",
+    "copyEvidence": "Copy evidence",
+    "fix": "Recommended Fix",
+    "markFixed": "Mark as Fixed",
+    "markOpen": "Mark as Open",
+    "viewDetails": "View Details",
+    "copyEndpoint": "Copy endpoint"
+  },
+  "detail": {
+    "notFound": "Vulnerability not found",
+    "loadFailed": "Couldn’t load this vulnerability",
+    "notFoundDescription": "It may have been removed, or the request failed.",
+    "backToResults": "Back to results",
+    "backToResultsCap": "Back to Results",
+    "breadcrumb": {
+      "results": "Scan Results",
+      "details": "Vulnerability Details",
+      "label": "Breadcrumb"
+    },
+    "severity": "Severity",
+    "overview": "Vulnerability Overview",
+    "vulnId": "Vulnerability ID",
+    "foundIn": "Found in Scan",
+    "affectedUrl": "Affected URL",
+    "discoveredAt": "Discovered At",
+    "status": "Status",
+    "description": "Description",
+    "impact": "Impact",
+    "endpoints": "Affected Endpoint(s)",
+    "evidence": "Evidence (Proof of Concept)",
+    "requestInjected": "Request (Injected)",
+    "copyRequest": "Copy request",
+    "injectedRequest": "Injected request",
+    "responseExcerpt": "Response (Excerpt)",
+    "copyResponse": "Copy response",
+    "responseLabel": "Response excerpt",
+    "remediation": "Remediation (How to Fix)",
+    "references": "References",
+    "viewInReport": "View in Report"
+  },
+  "copy": {
+    "copied": "Copied",
+    "unavailable": "Copy is not available in this browser"
+  }
+}

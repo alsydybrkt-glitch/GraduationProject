@@ -1,0 +1,99 @@
+{
+  "findings": {
+    "sqlInjection": "حقن SQL",
+    "storedCrossSiteScripting": "البرمجة عبر المواقع المخزّنة (Stored XSS)",
+    "authenticationBypass": "تجاوز المصادقة",
+    "hardcodedCredentialsInJavascript": "بيانات اعتماد مضمّنة في كود JavaScript",
+    "osCommandInjection": "حقن أوامر نظام التشغيل",
+    "unrestrictedFileUpload": "رفع ملفات غير مقيَّد",
+    "serverSideRequestForgery": "تزوير الطلبات من جانب الخادم (SSRF)",
+    "insecureDeserialization": "إلغاء تسلسل غير آمن",
+    "securityMisconfiguration": "سوء التهيئة الأمنية",
+    "insecureCookieConfiguration": "إعدادات ملفات تعريف الارتباط غير آمنة",
+    "missingCsrfProtection": "غياب الحماية من CSRF",
+    "insecureDirectObjectReference": "مرجع كائن مباشر غير آمن (IDOR)",
+    "weakJwtSigningSecret": "سر توقيع JWT ضعيف",
+    "openRedirect": "إعادة توجيه مفتوحة",
+    "permissiveCorsPolicy": "سياسة CORS متساهلة",
+    "outdatedJquery112": "إصدار jQuery 1.12 قديم",
+    "verboseStackTraces": "تتبّع مكدّس مفصّل يكشف معلومات",
+    "directoryListingEnabled": "عرض محتويات المجلدات مفعّل",
+    "sensitiveFileExposure": "كشف ملفات حساسة",
+    "missingHstsHeader": "غياب ترويسة HSTS",
+    "clickjackingNoXFrameOptions": "اختطاف النقرات (بدون X-Frame-Options)",
+    "weakPasswordPolicy": "سياسة كلمات مرور ضعيفة",
+    "noRateLimitingOnLogin": "لا يوجد تحديد لمعدل محاولات تسجيل الدخول",
+    "tls10Enabled": "بروتوكول TLS 1.0 مفعّل",
+    "noRateLimitingOnApi": "لا يوجد تحديد لمعدل الطلبات على الـ API",
+    "mixedContent": "محتوى مختلط",
+    "serverVersionDisclosure": "كشف إصدار الخادم",
+    "missingContentSecurityPolicy": "غياب Content-Security-Policy",
+    "missingReferrerPolicy": "غياب Referrer-Policy",
+    "missingCacheControlOnAccountPages": "غياب Cache-Control في صفحات الحساب",
+    "passwordAutocompleteEnabled": "الإكمال التلقائي لكلمة المرور مفعّل",
+    "missingPermissionsPolicy": "غياب Permissions-Policy",
+    "robotsTxtRevealsPaths": "ملف robots.txt يكشف مسارات",
+    "technologyFingerprinting": "بصمة التقنيات المستخدمة",
+    "sitemapListsStagingUrl": "خريطة الموقع تعرض رابط بيئة الاختبار"
+  },
+  "loadError": {
+    "title": "تعذّر تحميل فحوصاتك",
+    "description": "حدث خطأ أثناء جلب الفحوصات المراد مقارنتها."
+  },
+  "compareError": {
+    "title": "تعذّرت مقارنة هذين الفحصين",
+    "description": "حاول مرة أخرى بعد قليل."
+  },
+  "controls": {
+    "target": "الهدف",
+    "hostOnlyOne": "{host} · فحص مكتمل واحد فقط",
+    "hostMany": "{host} · {count} فحوصات مكتملة",
+    "hint": "يمكن مقارنة الأهداف التي لديها فحصان مكتملان أو أكثر فقط.",
+    "from": "من (الفحص الأقدم)",
+    "to": "إلى (الفحص الأحدث)",
+    "swap": "تبديل",
+    "swapAria": "تبديل الفحصين",
+    "scanLabel": "\u2066#{id}\u2069 · {date} · الخطورة {risk}"
+  },
+  "samePick": {
+    "title": "اختر فحصين مختلفين",
+    "description": "اختر فحصًا أقدم وآخر أحدث لنفس الهدف لترى ما الذي تغيّر."
+  },
+  "reversed": "أنت تقارن فحصًا أحدث بفحص أقدم، لذلك تظهر التغييرات معكوسة. استخدم «تبديل» لرؤية التقدّم عبر الزمن.",
+  "headline": {
+    "same": "لم تتغير درجة الخطورة.",
+    "down": "انخفضت درجة الخطورة من {from} إلى {to}.",
+    "up": "ارتفعت درجة الخطورة من {from} إلى {to}."
+  },
+  "summary": "{resolved} تمت معالجتها، و{added} جديدة، و{unchanged, plural, zero {لا ثغرات} one {ثغرة واحدة} two {ثغرتان} few {# ثغرات} many {# ثغرة} other {# ثغرة}} دون تغيير.",
+  "summaryCritical": "راجع أولًا {count, plural, one {الثغرة الحرجة الجديدة} two {الثغرتين الحرجتين الجديدتين} few {الثغرات الحرجة الجديدة (#)} other {الثغرات الحرجة الجديدة (#)}}.",
+  "stats": {
+    "risk": "درجة الخطورة",
+    "total": "إجمالي الثغرات",
+    "new": "ثغرات جديدة",
+    "resolved": "تمت معالجتها"
+  },
+  "breakdown": "توزيع مستويات الخطورة",
+  "findingsTitle": "الثغرات",
+  "export": "تصدير",
+  "exported": "تم تصدير المقارنة",
+  "tabs": {
+    "new": "جديدة",
+    "resolved": "تمت معالجتها",
+    "unchanged": "دون تغيير"
+  },
+  "empty": {
+    "new": {
+      "title": "لا توجد ثغرات جديدة",
+      "description": "لم يظهر أي جديد بين هذين الفحصين."
+    },
+    "resolved": {
+      "title": "لم تتم معالجة شيء",
+      "description": "لا توجد ثغرة من \u2066#{from}\u2069 اختفت في \u2066#{to}\u2069."
+    },
+    "unchanged": {
+      "title": "لم يبقَ شيء",
+      "description": "تغيّرت كل الثغرات بين هذين الفحصين."
+    }
+  }
+}

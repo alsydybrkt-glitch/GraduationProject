@@ -1,0 +1,346 @@
+{
+  "stats": {
+    "total": "Total Scans",
+    "vulns": "Vulnerabilities Found",
+    "completed": "Completed Scans",
+    "running": "Running Scans"
+  },
+  "loadError": {
+    "title": "Couldn’t load the dashboard",
+    "description": "Something went wrong while fetching your data."
+  },
+  "severityTitle": "Vulnerabilities by Severity",
+  "severityCenter": "Findings",
+  "activityTitle": "Scan Activity (Last 7 Days)",
+  "activityAria": "Scans per day, rising to {value} on {date}",
+  "activityEmpty": "No scan activity yet",
+  "newScan": {
+    "title": "Start a New Scan",
+    "text": "Scan a website or web application to find security vulnerabilities.",
+    "cta": "New Scan"
+  },
+  "recentScans": "Recent Scans",
+  "viewAllScans": "View All Scans",
+  "timelineTitle": "Scan Activity",
+  "viewAll": "View All",
+  "topVulnerabilities": "Top Vulnerabilities",
+  "riskOverview": "Risk Overview",
+  "supportedTitle": "Supported Vulnerabilities",
+  "timeline": {
+    "scanCompleted": {
+      "title": "Scan #{id} completed",
+      "detail": "{count, plural, one {# vulnerability found} other {# vulnerabilities found}}"
+    },
+    "scanStarted": {
+      "title": "Scan #{id} started",
+      "detail": "Scanning in progress…"
+    },
+    "scanFailed": {
+      "title": "Scan #{id} failed"
+    }
+  },
+  "failureReasons": {
+    "TARGET_UNREACHABLE": "Target unreachable"
+  },
+  "risk": {
+    "hi": {
+      "label": "High Risk",
+      "description": "Your last scan has a high risk level. Review and fix the critical issues as soon as possible."
+    },
+    "mid": {
+      "label": "Medium Risk",
+      "description": "Your last scan has a moderate risk level. Plan fixes for the high severity issues."
+    },
+    "lo": {
+      "label": "Low Risk",
+      "description": "Your last scan has a low risk level. Keep monitoring and fix the remaining issues."
+    }
+  },
+  "supported": {
+    "OWASP_TOP_10": "OWASP Top 10",
+    "SENSITIVE_DATA_EXPOSURE": "Sensitive Data Exposure",
+    "SQL_INJECTION": "SQL Injection",
+    "DIRECTORY_LISTING": "Directory Listing",
+    "XSS": "Cross-Site Scripting (XSS)",
+    "PATH_TRAVERSAL": "Path Traversal",
+    "SECURITY_MISCONFIGURATION": "Security Misconfiguration",
+    "AUTH_ISSUES": "Authentication Issues"
+  },
+  "admin": {
+    "loadError": {
+      "title": "Couldn't load this page",
+      "description": "Something went wrong while fetching admin data."
+    },
+    "roles": {
+      "Admin": "Admin",
+      "User": "User"
+    },
+    "userStatus": {
+      "Active": "Active",
+      "Suspended": "Suspended",
+      "Unverified": "Unverified"
+    },
+    "scanStatus": {
+      "Running": "Running",
+      "Queued": "Queued",
+      "Completed": "Completed",
+      "Failed": "Failed",
+      "Cancelled": "Cancelled"
+    },
+    "serviceState": {
+      "Operational": "Operational",
+      "Degraded": "Degraded",
+      "Down": "Down"
+    },
+    "filterAll": "All",
+    "you": "(you)",
+    "system": {
+      "maintenance": {
+        "title": "Maintenance mode",
+        "on": "On",
+        "off": "Off",
+        "description": "Shows a banner to every user and disables new scans. Running scans finish normally.",
+        "aria": "Maintenance mode",
+        "dialogOnTitle": "Turn on maintenance mode?",
+        "dialogOffTitle": "Turn off maintenance mode?",
+        "dialogOnBody": "Every user sees a banner and new scans are disabled. Running scans finish normally.",
+        "dialogOffBody": "New scans are enabled again.",
+        "turnOn": "Turn on",
+        "turnOff": "Turn off",
+        "isOn": "Maintenance mode is on",
+        "isOff": "Maintenance mode is off"
+      },
+      "rules": {
+        "title": "Scanner rules",
+        "updated": "Last updated",
+        "checks": "Checks enabled",
+        "checksValue": "OWASP Top 10 and more",
+        "check": "Check for updates",
+        "checking": "Checking…",
+        "upToDate": "Rules are up to date"
+      },
+      "limits": {
+        "title": "Limits",
+        "prototype": "Prototype values",
+        "save": "Save limits",
+        "saved": "Limits saved",
+        "fields": {
+          "concurrentScans": "Concurrent scans per user",
+          "requestsPerSecond": "Max requests per second",
+          "retentionDays": "Report retention (days)",
+          "resetExpiryMinutes": "Reset links expire (minutes)"
+        }
+      }
+    },
+    "overview": {
+      "stats": {
+        "users": {
+          "label": "Total users",
+          "sub": "+{count} this week"
+        },
+        "today": {
+          "label": "Scans today"
+        },
+        "running": {
+          "label": "Running now"
+        },
+        "failure": {
+          "label": "Failure rate, 24 h"
+        }
+      },
+      "chart": {
+        "title": "Platform scans, last 7 days",
+        "aria": "Scans per day",
+        "today": "Today"
+      },
+      "attention": {
+        "title": "Needs attention",
+        "failed": "{count, plural, one {# scan failed in the last hour} other {# scans failed in the last hour}}",
+        "email": "Email service is degraded",
+        "unverified": "{count, plural, one {# account unverified for {days} days} other {# accounts unverified for {days} days}}"
+      },
+      "health": {
+        "title": "Service health",
+        "details": "Details"
+      },
+      "activity": {
+        "title": "Recent admin activity",
+        "auditLog": "Audit log"
+      }
+    },
+    "services": {
+      "api": {
+        "name": "API",
+        "line1": "{ms} ms median",
+        "line2": "{uptime}% uptime"
+      },
+      "workers": {
+        "name": "Scanner workers",
+        "line1": "{online} of {total} online",
+        "line2": "{count, plural, one {# scan running} other {# scans running}}"
+      },
+      "queue": {
+        "name": "Queue",
+        "line1": "{count} waiting",
+        "line2": "Longest wait {seconds} s"
+      },
+      "database": {
+        "name": "Database",
+        "line1": "{ms} ms median",
+        "line2": "{uptime}% uptime"
+      },
+      "email": {
+        "name": "Email service",
+        "line1": "Delays up to {minutes} min",
+        "line2": "Retrying {count, plural, one {# email} other {# emails}}"
+      },
+      "storage": {
+        "name": "Report storage",
+        "line1": "{percent}% used",
+        "line2": "Reports kept {days} days"
+      }
+    },
+    "audit": {
+      "categories": {
+        "all": "All",
+        "users": "Users",
+        "scans": "Scans",
+        "system": "System",
+        "auth": "Auth"
+      },
+      "search": "Search actor, action or target",
+      "searchAria": "Search audit log",
+      "export": "Export CSV",
+      "exported": "Audit log exported (CSV)",
+      "category": "Category",
+      "columns": {
+        "time": "Time",
+        "actor": "Actor",
+        "action": "Action",
+        "target": "Target",
+        "ip": "IP"
+      },
+      "empty": {
+        "title": "No entries found",
+        "description": "Try a different search or category."
+      },
+      "note": "Entries cannot be edited or deleted. Passwords and tokens are never logged; IPs are partly masked.",
+      "actions": {
+        "suspendedUser": "Suspended user",
+        "reactivatedUser": "Reactivated user",
+        "cancelledScan": "Cancelled scan",
+        "updatedLimits": "Updated limits",
+        "sentReset": "Sent password reset",
+        "signedIn": "Signed in",
+        "changedRoleAdmin": "Changed role to Admin",
+        "changedRoleUser": "Changed role to User",
+        "rulesUpdated": "Scanner rules updated",
+        "exportedAudit": "Exported audit log",
+        "maintenanceOn": "Turned on maintenance mode",
+        "maintenanceOff": "Turned off maintenance mode"
+      },
+      "targets": {
+        "maxConcurrent": "Max concurrent scans",
+        "rules": "Rules",
+        "last7days": "Last 7 days",
+        "platform": "Platform",
+        "platformLimits": "Platform limits"
+      }
+    },
+    "scans": {
+      "statusFilter": "Status filter",
+      "columns": {
+        "scan": "Scan",
+        "user": "User",
+        "target": "Target",
+        "type": "Type",
+        "status": "Status",
+        "started": "Started",
+        "actions": "Actions"
+      },
+      "logs": "Logs",
+      "logsToast": "Opens the scan logs",
+      "cancel": "Cancel",
+      "empty": {
+        "title": "No scans with this status",
+        "description": "Choose another status to see more scans."
+      },
+      "note": "Scan IDs here are platform-wide. Users see their own numbering.",
+      "dialog": {
+        "title": "Cancel scan {id}?",
+        "description": "The scan stops now. Findings found so far are kept and the user is notified.",
+        "keep": "Keep running",
+        "confirm": "Cancel scan",
+        "done": "Scan cancelled"
+      }
+    },
+    "users": {
+      "search": "Search by name or email",
+      "searchAria": "Search users",
+      "role": "Role",
+      "status": "Status",
+      "columns": {
+        "user": "User",
+        "role": "Role",
+        "status": "Status",
+        "scans": "Scans",
+        "joined": "Joined",
+        "lastActive": "Last active",
+        "actions": "Actions"
+      },
+      "never": "Never",
+      "showing": "Showing {count} of {total} users",
+      "empty": {
+        "title": "No users found",
+        "description": "Try a different search or clear the filters."
+      },
+      "suspend": "Suspend",
+      "reactivate": "Reactivate",
+      "reset": "Reset",
+      "resetAria": "Reset password for {name}",
+      "makeUser": "Make user",
+      "makeAdmin": "Make admin",
+      "noSelfSuspend": "You can’t suspend your own account",
+      "noSelfRole": "You can’t change your own role"
+    },
+    "userDialog": {
+      "success": {
+        "suspend": "User suspended",
+        "reactivate": "User reactivated",
+        "reset": "Reset email sent",
+        "role": "Role updated"
+      },
+      "suspend": {
+        "title": "Suspend {name}?",
+        "body": "They will be signed out and cannot start scans. Running scans are stopped.",
+        "confirm": "Suspend user",
+        "reason": "Reason (saved in the audit log)"
+      },
+      "reactivate": {
+        "title": "Reactivate {name}?",
+        "body": "They can sign in and start scans again.",
+        "confirm": "Reactivate"
+      },
+      "reset": {
+        "title": "Send a password reset?",
+        "body": "We email {email} a link that expires in {minutes} minutes. Their current password keeps working until they use it.",
+        "confirm": "Send reset email"
+      },
+      "roleToAdmin": {
+        "title": "Make {name} an admin?",
+        "body": "Admins can manage users, scans and system settings. At least one admin must remain."
+      },
+      "roleToUser": {
+        "title": "Make {name} a user?",
+        "body": "They lose access to the admin console. At least one admin must remain."
+      },
+      "roleConfirm": "Change role",
+      "password": "Confirm your password",
+      "errors": {
+        "lastAdmin": "At least one admin must remain.",
+        "generic": "Could not complete this action. Try again."
+      }
+    },
+    "systemActor": "System"
+  }
+}

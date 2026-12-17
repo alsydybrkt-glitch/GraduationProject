@@ -1,0 +1,11 @@
+{
+  "title": "Available Reports ({count})",
+  "meta": "{date} · {findings, plural, one {# finding} other {# findings}}",
+  "open": "Open",
+  "pdf": "PDF",
+  "downloaded": "Report downloaded as PDF",
+  "error": {
+    "title": "Couldn't load reports",
+    "description": "Something went wrong while fetching your reports."
+  }
+}

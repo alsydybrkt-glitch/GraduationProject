@@ -1,0 +1,215 @@
+{
+  "sections": {
+    "main": "الرئيسية",
+    "account": "الحساب",
+    "admin": "الإدارة"
+  },
+  "items": {
+    "dashboard": "لوحة التحكم",
+    "newScan": "فحص جديد",
+    "scanHistory": "سجل الفحوصات",
+    "schedules": "الجداول الزمنية",
+    "compare": "مقارنة الفحوصات",
+    "scanResults": "نتائج الفحص",
+    "reports": "التقارير",
+    "vulnerabilities": "الثغرات الأمنية",
+    "profile": "الملف الشخصي",
+    "settings": "الإعدادات",
+    "uxStates": "حالات الواجهة",
+    "adminOverview": "نظرة عامة",
+    "users": "المستخدمون",
+    "scanMonitor": "مراقبة الفحوصات",
+    "system": "النظام",
+    "auditLog": "سجل التدقيق"
+  },
+  "mobile": {
+    "home": "الرئيسية",
+    "newScan": "فحص جديد",
+    "history": "السجل",
+    "results": "النتائج",
+    "more": "المزيد"
+  },
+  "pages": {
+    "dashboard": {
+      "title": "لوحة التحكم"
+    },
+    "newScan": {
+      "title": "فحص جديد"
+    },
+    "scanHistory": {
+      "title": "سجل الفحوصات"
+    },
+    "scanProgress": {
+      "title": "تقدّم الفحص"
+    },
+    "scanResults": {
+      "title": "نتائج الفحص"
+    },
+    "vulnerabilityDetails": {
+      "title": "تفاصيل الثغرة الأمنية"
+    },
+    "vulnerabilities": {
+      "title": "الثغرات الأمنية"
+    },
+    "reports": {
+      "title": "التقارير"
+    },
+    "schedules": {
+      "title": "الجداول الزمنية"
+    },
+    "compare": {
+      "title": "المقارنة"
+    },
+    "profile": {
+      "title": "الملف الشخصي"
+    },
+    "settings": {
+      "title": "الإعدادات"
+    },
+    "uxStates": {
+      "title": "حالات الواجهة"
+    },
+    "adminOverview": {
+      "title": "نظرة عامة"
+    },
+    "adminUsers": {
+      "title": "المستخدمون"
+    },
+    "adminScans": {
+      "title": "مراقبة الفحوصات"
+    },
+    "adminSystem": {
+      "title": "النظام"
+    },
+    "adminAudit": {
+      "title": "سجل التدقيق"
+    }
+  },
+  "pageTitles": {
+    "login": "تسجيل الدخول",
+    "register": "إنشاء حساب",
+    "forgotPassword": "نسيت كلمة المرور",
+    "resetPassword": "إعادة تعيين كلمة المرور",
+    "verifyEmail": "التحقق من البريد الإلكتروني",
+    "newSchedule": "جدول جديد",
+    "editSchedule": "تعديل الجدول",
+    "forbidden": "غير مسموح",
+    "adminOverview": "نظرة عامة للإدارة",
+    "auditLog": "سجل التدقيق",
+    "scanMonitor": "مراقبة الفحوصات",
+    "compare": "مقارنة الفحوصات"
+  },
+  "notifications": {
+    "title": "الإشعارات",
+    "scanCompleted": {
+      "title": "اكتمل الفحص ⁦#{id}⁩",
+      "text": "{count, plural, zero {لم يتم العثور على ثغرات} one {تم العثور على ثغرة واحدة} two {تم العثور على ثغرتين} few {تم العثور على # ثغرات} many {تم العثور على # ثغرة} other {تم العثور على # ثغرة}}"
+    },
+    "criticalFindings": {
+      "title": "{count, plural, one {نتيجة حرجة واحدة تحتاج إلى انتباه} two {نتيجتان حرجتان تحتاجان إلى انتباه} few {# نتائج حرجة تحتاج إلى انتباه} many {# نتيجة حرجة تحتاج إلى انتباه} other {# نتيجة حرجة تحتاج إلى انتباه}}",
+      "text": "SQL Injection، Stored XSS"
+    },
+    "scanRunning": {
+      "title": "الفحص ⁦#{id}⁩ قيد التنفيذ",
+      "text": "جارٍ الفحص…"
+    }
+  },
+  "sidebar": {
+    "label": "التنقل الرئيسي",
+    "quickNavigation": "التنقل السريع",
+    "openMenu": "فتح القائمة",
+    "closeMenu": "إغلاق القائمة",
+    "helpDocs": "المساعدة والتوثيق",
+    "helpToast": "التوثيق ليس جزءاً من النسخة التجريبية",
+    "proTitle": "الخطة الاحترافية",
+    "proText": "افتح ميزات الفحص المتقدم وتحليل الذكاء الاصطناعي وغيرها.",
+    "upgrade": "رقّ الآن",
+    "upgradeToast": "الفوترة ليست جزءاً من النسخة التجريبية"
+  },
+  "topbar": {
+    "searchPlaceholder": "ابحث في الفحوصات والثغرات...",
+    "search": "بحث",
+    "shortcut": "Ctrl + K"
+  },
+  "userMenu": {
+    "profile": "الملف الشخصي",
+    "settings": "الإعدادات",
+    "adminConsole": "لوحة الإدارة",
+    "logout": "تسجيل الخروج",
+    "roleAdmin": "مسؤول",
+    "roleUser": "مستخدم",
+    "switchToUser": "التبديل إلى مستخدم (تجريبي)",
+    "switchToAdmin": "التبديل إلى مسؤول (تجريبي)"
+  },
+  "breadcrumbs": {
+    "label": "مسار التنقل"
+  },
+  "maintenance": {
+    "banner": "IntelliScan قيد الصيانة. ستُستأنف الفحوصات الجارية بعد انتهائها. الفحوصات الجديدة متوقفة مؤقتاً."
+  },
+  "language": {
+    "label": "اللغة",
+    "switchTo": "تغيير اللغة",
+    "selectLanguage": "اختر اللغة"
+  },
+  "public": {
+    "links": {
+      "home": "الرئيسية",
+      "features": "المميزات",
+      "how": "كيف يعمل",
+      "use-cases": "حالات الاستخدام",
+      "pricing": "الأسعار",
+      "docs": "الوثائق"
+    },
+    "primaryAria": "التنقل الرئيسي",
+    "menu": "القائمة",
+    "login": "تسجيل الدخول",
+    "language": "اللغة",
+    "getStarted": "ابدأ الآن",
+    "note": "البدء مجاني. افحص فقط ما يُسمح لك باختباره.",
+    "footer": {
+      "about": "اكتشف المشكلات الأمنية في تطبيقات الويب المصرّح لك باختبارها، وافهمها وأصلحها. فحص آلي، وتصنيفات واضحة لمستوى الخطورة، وإرشادات إصلاح مكتوبة بالذكاء الاصطناعي.",
+      "chip": "مصمَّم للاختبار المصرّح به",
+      "copyright": "© {year} IntelliScan. جميع الحقوق محفوظة.",
+      "authorized": "افحص فقط الأهداف المصرّح لك باختبارها.",
+      "backToTop": "العودة للأعلى",
+      "notYet": "{label} ليس جزءًا من النموذج الأولي",
+      "socialSoon": "رابط {label} سيوضع هنا",
+      "columns": {
+        "product": "المنتج",
+        "resources": "الموارد",
+        "company": "الشركة",
+        "legal": "القانونية"
+      },
+      "links": {
+        "features": "المميزات",
+        "how": "كيف يعمل",
+        "vulns": "الثغرات المدعومة",
+        "pricing": "الأسعار",
+        "docs": "التوثيق",
+        "owasp": "OWASP Top 10",
+        "cwe": "قائمة CWE",
+        "api": "مرجع API",
+        "about": "من نحن",
+        "contact": "تواصل معنا",
+        "changelog": "سجل التغييرات",
+        "terms": "شروط الخدمة",
+        "privacy": "سياسة الخصوصية",
+        "aup": "الاستخدام المقبول"
+      },
+      "social": {
+        "github": "GitHub",
+        "linkedin": "LinkedIn",
+        "x": "X",
+        "email": "البريد الإلكتروني"
+      },
+      "newsletter": {
+        "title": "احصل على نصائح أمنية",
+        "placeholder": "you@company.com",
+        "subscribe": "اشترك",
+        "thanks": "شكرًا لك. تم تسجيلك في القائمة."
+      }
+    }
+  },
+  "skipToContent": "تخطَّ إلى المحتوى الرئيسي"
+}

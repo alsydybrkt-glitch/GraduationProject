@@ -1,0 +1,11 @@
+{
+  "title": "التقارير المتاحة ({count})",
+  "meta": "{date} · {findings, plural, zero {لا توجد ثغرات} one {ثغرة واحدة} two {ثغرتان} few {# ثغرات} many {# ثغرة} other {# ثغرة}}",
+  "open": "فتح",
+  "pdf": "PDF",
+  "downloaded": "تم تنزيل التقرير بصيغة PDF",
+  "error": {
+    "title": "تعذّر تحميل التقارير",
+    "description": "حدث خطأ أثناء جلب تقاريرك."
+  }
+}

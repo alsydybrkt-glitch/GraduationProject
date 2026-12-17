@@ -1,0 +1,13 @@
+/* Small utilities Tailwind does not provide. Keep this file short. */
+@utility tabular {
+  font-variant-numeric: tabular-nums;
+}
+@utility safe-area-x {
+  padding-inline: max(var(--gut), env(safe-area-inset-left, 0px));
+}
+@utility focus-ring {
+  &:focus-visible {
+    outline: var(--focus-ring-width) solid var(--ring);
+    outline-offset: var(--focus-ring-offset);
+  }
+}

@@ -1,0 +1,41 @@
+{
+  "upgrade": "Upgrade to Pro",
+  "billingToast": "Billing is not part of this version",
+  "joined": "Joined {date}",
+  "plan": "{plan} Plan",
+  "plans": {
+    "free": "Free"
+  },
+  "personal": {
+    "title": "Personal Information",
+    "description": "Update your basic account details.",
+    "edit": "Edit Profile",
+    "updated": "Profile Updated",
+    "failed": "Could not update your profile."
+  },
+  "fields": {
+    "fullName": "Full Name",
+    "username": "Username",
+    "email": "Email Address",
+    "role": "Role"
+  },
+  "account": {
+    "title": "Account Information",
+    "plan": {
+      "label": "Account Plan",
+      "note": "Basic scanning features"
+    },
+    "scans": {
+      "label": "Total Scans",
+      "note": "All-time scans"
+    },
+    "vulns": {
+      "label": "Vulnerabilities Found",
+      "note": "Total discovered issues"
+    },
+    "since": {
+      "label": "Member Since",
+      "note": "Account creation date"
+    }
+  }
+}
