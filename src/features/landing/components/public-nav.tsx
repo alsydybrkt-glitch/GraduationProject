@@ -16,15 +16,15 @@ import { Icon } from "@/components/ui/icon";
 import { useScrollSpy } from "../hooks/use-scroll-spy";
 
 const NAV_STYLES = {
-  header: ["group/nav sticky top-[env(safe-area-inset-top,0px)] z-60", "bg-[linear-gradient(var(--sidebar)_62%,transparent)]", "pt-2 pb-2.5 max-sm:pt-1.5 max-sm:pb-2"],
+  header: ["full-bleed-x group/nav sticky top-[env(safe-area-inset-top,0px)] z-60 mb-4", "bg-[linear-gradient(var(--sidebar)_62%,transparent)]", "pt-2 pb-2.5 max-sm:pt-1.5 max-sm:pb-2"],
 
   container: [
     "relative flex h-16.5 items-center gap-4",
-    "rounded-dialog bg-sidebar text-sidebar-foreground",
+    "bg-sidebar text-sidebar-foreground",
     "py-0 ps-3 pe-2.5",
     "shadow-[0_6px_18px_-10px_rgb(var(--shadow-rgb)/0.55),inset_0_1px_0_rgb(var(--overlay-rgb)/0.04)]",
     "backdrop-blur-[14px]",
-    "max-sm:h-15 max-sm:rounded-dialog max-sm:ps-2.5 max-sm:pe-2",
+    "max-sm:h-15 max-sm:ps-2.5 max-sm:pe-2",
   ],
 
   desktopActions: "max-shell:hidden ms-auto flex shrink-0 items-center gap-2",

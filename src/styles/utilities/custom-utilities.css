@@ -5,6 +5,10 @@
 @utility safe-area-x {
   padding-inline: max(var(--gut), env(safe-area-inset-left, 0px));
 }
+@utility full-bleed-x {
+  margin-left: calc(max(var(--gut), env(safe-area-inset-left, 0px)) * -1);
+  margin-right: calc(max(var(--gut), env(safe-area-inset-right, 0px)) * -1);
+}
 @utility focus-ring {
   &:focus-visible {
     outline: var(--focus-ring-width) solid var(--ring);

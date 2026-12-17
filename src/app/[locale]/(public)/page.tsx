@@ -5,9 +5,9 @@ import { PublicNav } from "@/features/landing/components/public-nav";
 
 export default function LandingPage() {
   return (
-    <div className=" w-full overflow-x-clip">
+    <div className="w-full -my-4 max-sm:-my-2.5">
       <PublicNav />
-      <main>
+      <main className="overflow-x-clip">
         <Hero />
         <FeaturesSection />
         <HowItWorksSection />

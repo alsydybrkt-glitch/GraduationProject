@@ -253,7 +253,8 @@ export function HistoryView() {
     <>
       <StatisticsSection stats={stats} format={format} t={t} />
 
-      <section className="max-shell:grid-cols-1 grid min-w-0 grid-cols-[minmax(0,1fr)_minmax(280px,340px)] items-stretch gap-5 max-sm:gap-3">
+      <section className="grid min-w-0 grid-cols-1 items-start gap-5 max-sm:gap-3 xl:grid-cols-[minmax(0,1fr)_320px] 2xl:grid-cols-[minmax(0,1fr)_340px]">
+        {/* History */}
         <div className={cn(cardVariants(), "flex min-w-0 flex-col gap-4 overflow-hidden")}>
           <HistoryHeader range={range} total={rows.length} hasRows={rows.length > 0} onExport={handleExport} t={t} />
 
@@ -286,7 +287,8 @@ export function HistoryView() {
           />
         </div>
 
-        <aside className="max-shell:order-2 min-w-0">
+        {/* Overview */}
+        <aside className="min-w-0 xl:sticky xl:top-5">
           {selected ? (
             <ScanOverview scan={selected} />
           ) : (
@@ -307,7 +309,7 @@ function StatisticsSection({ stats, format, t }: { stats: ScanStats; format: Ret
 
   return (
     <PageSection aria-label={t("title")}>
-      <ResponsiveGrid columns={{ base: 1, xs: 2, wide: 4 }}>
+      <ResponsiveGrid columns={{ base: 2, wide: 4 }}>
         <StatCard icon="layers" value={stats.total} label={t("stats.total")} />
 
         <StatCard icon="check" value={stats.completed} label={t("stats.completed")} tone="ok" pct={percentage(stats.completed)} />

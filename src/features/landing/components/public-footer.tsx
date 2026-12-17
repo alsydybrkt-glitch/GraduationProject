@@ -15,7 +15,7 @@ export function PublicFooter() {
   return (
     <footer
       id="docs"
-      className="border-sidebar-muted-foreground/25 text-sidebar-foreground relative mt-14 overflow-hidden rounded-hero border bg-[radial-gradient(640px_260px_at_0_0,rgb(var(--primary-rgb)/0.15),transparent_70%),linear-gradient(180deg,var(--sidebar),var(--sidebar-deep))] before:absolute before:inset-x-[8%] before:top-0 before:h-px before:bg-[linear-gradient(90deg,transparent,var(--primary-bright),transparent)] before:content-[''] max-md:mt-10 max-md:rounded-dialog"
+      className="full-bleed-x border-sidebar-muted-foreground/25 text-sidebar-foreground relative mt-14 overflow-hidden border bg-[radial-gradient(640px_260px_at_0_0,rgb(var(--primary-rgb)/0.15),transparent_70%),linear-gradient(180deg,var(--sidebar),var(--sidebar-deep))] before:absolute before:inset-x-[8%] before:top-0 before:h-px before:bg-[linear-gradient(90deg,transparent,var(--primary-bright),transparent)] before:content-[''] max-md:mt-10"
     >
       <div className="grid grid-cols-[minmax(0,1.7fr)_repeat(4,minmax(0,1fr))] gap-x-7 gap-y-9 px-9 pt-11 pb-9 max-lg:grid-cols-4 max-lg:px-7 max-lg:pt-9 max-md:grid-cols-2 max-md:gap-x-4 max-md:gap-y-7 max-md:px-4 max-md:pt-7 max-md:pb-6">
         <div className="flex min-w-0 flex-col gap-4 max-lg:col-span-full max-lg:grid max-lg:grid-cols-[minmax(0,1.2fr)_minmax(0,1fr)] max-lg:items-start max-lg:gap-x-8 max-md:flex">
