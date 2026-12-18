@@ -5,6 +5,7 @@ import { useFormatter, useTranslations } from "next-intl";
 import { toast } from "sonner";
 
 import { EmptyState } from "@/components/shared/feedback/empty-state";
+import { ResponsiveGrid } from "@/components/layouts/responsive-grid";
 import { Icon } from "@/components/ui/icon";
 import { Button } from "@/components/ui/button";
 import { Dialog, DialogClose, DialogContent, DialogDescription, DialogTitle } from "@/components/ui/dialog";
@@ -57,11 +58,11 @@ function ScanStatistics({ scans }: { scans: AdminScan[] }) {
   ];
 
   return (
-    <section aria-label={ta("columns.scan")} className="grid min-w-0 grid-cols-2 gap-3 xl:grid-cols-4">
+    <ResponsiveGrid columns={{ base: 2, md: 3, wide: 4 }} role="region" aria-label={ta("columns.scan")}>
       {statistics.map((stat) => (
         <AdminStatCard key={stat.label} {...stat} />
       ))}
-    </section>
+    </ResponsiveGrid>
   );
 }
 

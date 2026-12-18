@@ -29,7 +29,7 @@ import { AdminQuery } from "./admin-states";
 /* Shared Styles                                                              */
 /* -------------------------------------------------------------------------- */
 
-const PANEL_CLASS = cn(cardVariants(), "min-w-0 p-3.5 sm:p-5");
+const PANEL_CLASS = cn(cardVariants(), "min-w-0");
 
 const PANEL_HEADER_CLASS = cn(cardHeaderVariants(), "mb-3 flex flex-wrap items-center justify-between gap-3");
 

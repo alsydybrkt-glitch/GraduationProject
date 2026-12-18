@@ -4,6 +4,7 @@ import { useFormatter, useTranslations } from "next-intl";
 import { useMemo, useState, type ReactNode } from "react";
 
 import { EmptyState } from "@/components/shared/feedback/empty-state";
+import { ResponsiveGrid } from "@/components/layouts/responsive-grid";
 import { avatarClass } from "@/components/ui/avatar";
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from "@/components/ui/dropdown-menu";
 import { Icon } from "@/components/ui/icon";
@@ -71,11 +72,11 @@ function UsersStatistics({ users }: { users: AdminUser[] }) {
   ] satisfies AdminStatCardProps[];
 
   return (
-    <section aria-label={tu("statistics")} className="grid grid-cols-2 gap-3 xl:grid-cols-4">
+    <ResponsiveGrid columns={{ base: 2, md: 3, wide: 4 }} role="region" aria-label={tu("statistics")}>
       {statistics.map((stat) => (
         <AdminStatCard key={stat.label} {...stat} />
       ))}
-    </section>
+    </ResponsiveGrid>
   );
 }
 

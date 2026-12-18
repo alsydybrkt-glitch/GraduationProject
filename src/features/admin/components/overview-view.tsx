@@ -61,7 +61,7 @@ const ATTENTION = [
 /* Shared Styles                                                              */
 /* -------------------------------------------------------------------------- */
 
-const PANEL_CLASS = cn(cardVariants(), "min-w-0 overflow-hidden p-3.5 sm:p-5");
+const PANEL_CLASS = cn(cardVariants(), "min-w-0 overflow-hidden");
 
 const PANEL_HEADER_CLASS = cn(cardHeaderVariants(), "mb-3 flex flex-wrap items-center justify-between gap-3");
 
@@ -78,24 +78,24 @@ function StatCard({ stat }: { stat: (typeof STATS)[number] }) {
   const formattedValue = format.number(stat.value, stat.format === "percent" ? "percent" : "integer");
 
   return (
-    <article className={cn(PANEL_CLASS, "group flex items-center gap-3 sm:gap-4")}>
+    <article className={cn(PANEL_CLASS, "group relative flex items-center gap-3.5 p-4 max-shell:gap-2.5 max-shell:p-3 max-2xs:px-2.5")}>
       <div
         className={cn(
-          "flex size-10 shrink-0 items-center justify-center rounded-xl",
-          "border-primary/10 bg-primary/10 text-primary-bright border",
+          "grid size-[54px] flex-none place-items-center rounded-lg border border-primary/35",
+          "bg-primary/16 text-primary-bright",
           "transition-colors duration-200",
           "group-hover:bg-primary/15",
-          "sm:size-12",
+          "max-shell:size-11 max-sm:size-10 max-sm:rounded-md [&_.ico]:size-[26px] max-sm:[&_.ico]:size-5",
         )}
         aria-hidden="true"
       >
-        <Icon name={stat.icon} size="sm" />
+        <Icon name={stat.icon} />
       </div>
 
       <div className="min-w-0 flex-1">
-        <p className="text-text-strong truncate text-xl font-bold tracking-tight tabular-nums sm:text-2xl">{formattedValue}</p>
+        <p className="text-text-strong max-shell:text-[1.375rem] max-2xs:text-lg truncate text-[1.75rem] leading-none font-bold tracking-tight tabular-nums max-sm:text-xl">{formattedValue}</p>
 
-        <p className="text-muted-foreground mt-1 text-xs leading-relaxed sm:text-sm">{t(`overview.stats.${stat.key}.label`)}</p>
+        <p className="text-muted-foreground mt-1 leading-relaxed max-sm:mt-0.5 max-sm:text-xs max-sm:leading-tight">{t(`overview.stats.${stat.key}.label`)}</p>
 
         {"sub" in stat && <p className="text-success-text mt-1 text-xs font-semibold">{t("overview.stats.users.sub", { count: stat.sub })}</p>}
       </div>

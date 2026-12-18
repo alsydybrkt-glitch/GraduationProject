@@ -6,6 +6,7 @@ import { toast } from "sonner";
 
 import { Icon } from "@/components/ui/icon";
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuSeparator, DropdownMenuTrigger } from "@/components/ui/dropdown-menu";
+import { IS_DEMO } from "@/config/demo.config";
 import { authApi } from "@/features/auth/services/auth-api";
 import type { CurrentUser } from "@/features/auth/types/auth.types";
 import { useErrorMessage } from "@/hooks/use-error-message";
@@ -44,7 +45,7 @@ export function UserMenu({ user, showAdminLink }: { user: CurrentUser; showAdmin
       <DropdownMenuTrigger asChild>
         <button
           type="button"
-          className="usr flex items-center gap-2.5 rounded-card border border-border bg-surface py-1 ps-1 pe-3 max-shell:p-1 max-shell:[&_div]:hidden max-2xs:p-[3px] max-xs:[&>.ico]:hidden"
+          className="usr flex items-center gap-2.5 rounded-card border border-border bg-surface py-1 ps-1 pe-3 max-shell:p-1 max-shell:[&_div]:hidden max-2xs:p-0.75 max-xs:[&>.ico]:hidden"
         >
           <span className={userAvatarClass}>
             <Icon name="user" />
@@ -77,7 +78,7 @@ export function UserMenu({ user, showAdminLink }: { user: CurrentUser; showAdmin
             </Link>
           </DropdownMenuItem>
         ) : null}
-        {process.env.NODE_ENV !== "production" ? (
+        {IS_DEMO ? (
           <DropdownMenuItem asChild>
             <button type="button" onClick={() => switchRole.mutate(isAdmin ? "user" : "admin")}>
               <Icon name={isAdmin ? "user" : "shield"} />
