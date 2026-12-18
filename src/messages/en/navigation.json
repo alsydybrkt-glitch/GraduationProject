@@ -22,13 +22,6 @@
     "system": "System",
     "auditLog": "Audit log"
   },
-  "mobile": {
-    "home": "Home",
-    "newScan": "New Scan",
-    "history": "History",
-    "results": "Results",
-    "more": "More"
-  },
   "pages": {
     "dashboard": {
       "title": "Dashboard"
@@ -116,7 +109,6 @@
   },
   "sidebar": {
     "label": "Main navigation",
-    "quickNavigation": "Quick navigation",
     "openMenu": "Open menu",
     "closeMenu": "Close menu",
     "helpDocs": "Help & Docs",

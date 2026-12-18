@@ -9,7 +9,6 @@ import type { CurrentUser } from "@/features/auth/types/auth.types";
 import { AppSidebar } from "./app-sidebar";
 import { AppTopbar } from "./app-topbar";
 import { ContentContainer } from "./content-container";
-import { MobileNavigation } from "./mobile-navigation";
 import { PageContainer } from "./page-container";
 
 interface AppShellProps {
@@ -65,9 +64,9 @@ export function AppShell({ user, showAdmin, banner, children }: AppShellProps) {
 
       <AppSidebar pathname={pathname} showAdmin={showAdmin} onClose={() => setOpen(false)} />
 
-      <MobileNavigation pathname={pathname} onOpenMenu={() => setOpen(true)} onClose={() => setOpen(false)} />
+      <div className="group-data-[open=true]/shell:max-shell:block fixed inset-0 z-35 hidden bg-[rgb(var(--shadow-rgb)/0.6)]" onClick={() => setOpen(false)} aria-hidden="true" />
 
-      <main className="main max-shell:pb-21 flex min-w-0 flex-col gap-(--page-gap) px-(--gut) py-4 max-sm:py-3">
+      <main className="main flex min-w-0 flex-col gap-(--page-gap) px-(--gut) py-4 max-sm:py-3">
         <AppTopbar user={user} onOpenMenu={() => setOpen(true)} />
 
         <ContentContainer>

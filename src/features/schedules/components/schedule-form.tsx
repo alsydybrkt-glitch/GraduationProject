@@ -1,219 +1,476 @@
 "use client";
 
+import { useState, type ReactNode } from "react";
+import { Controller, useForm, useWatch } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useTranslations } from "next-intl";
+import { toast } from "sonner";
 
 import { Link, useRouter } from "@/i18n/navigation";
-import { useState } from "react";
-import { Controller, useForm, useWatch } from "react-hook-form";
-import { toast } from "sonner";
 
 import { Button, buttonVariants } from "@/components/ui/button";
 import { Icon } from "@/components/ui/icon";
-import { useValidationMessage } from "@/hooks/use-validation-message";
-import { useVerifiedDomains } from "@/features/scans/hooks/use-verified-domains";
-import { ApiError } from "@/lib/api/errors";
-
-import { useScheduleFormat } from "../hooks/use-schedule-format";
-import { useSaveSchedule } from "../hooks/use-schedules";
-import { SCHEDULE_DEFAULTS, scheduleSchema, type ScheduleFormValues } from "../schemas/schedule.schema";
-import { SCHEDULE_LIMIT, type Schedule, type ScheduleInput } from "../types/schedule.types";
-import { nextRun, WEEKDAYS } from "../utils/schedule-time";
 import { cardVariants, cardHeaderVariants } from "@/components/ui/card";
 import { switchClass } from "@/components/ui/switch";
 import { selectClass } from "@/components/ui/select";
 import { pillTabVariants, pillTabsClass } from "@/components/ui/pill-tabs";
+
+import { useValidationMessage } from "@/hooks/use-validation-message";
+import { useVerifiedDomains } from "@/features/scans/hooks/use-verified-domains";
+
+import { ApiError } from "@/lib/api/errors";
 import { cn } from "@/lib/utils/cn";
 
-const DAYS_OF_MONTH = Array.from({ length: 28 }, (_, i) => i + 1);
+import { useScheduleFormat } from "../hooks/use-schedule-format";
+import { useSaveSchedule } from "../hooks/use-schedules";
 
-function toInput(v: ScheduleFormValues): ScheduleInput {
-  return { host: v.host, type: v.type, frequency: v.frequency, dayOfWeek: v.dayOfWeek, dayOfMonth: v.dayOfMonth, time: v.time, notify: v.notify };
+import { SCHEDULE_DEFAULTS, scheduleSchema, type ScheduleFormValues } from "../schemas/schedule.schema";
+
+import { SCHEDULE_LIMIT, type Schedule, type ScheduleInput } from "../types/schedule.types";
+
+import { WEEKDAYS, nextRun } from "../utils/schedule-time";
+
+const DAYS_OF_MONTH = Array.from({ length: 28 }, (_, index) => index + 1);
+
+const SCAN_TYPES = ["Quick", "Standard", "Deep"] as const;
+
+const NOTIFICATION_KEYS = ["done", "alert", "cmp"] as const;
+
+function toScheduleInput(values: ScheduleFormValues): ScheduleInput {
+  return {
+    host: values.host,
+    type: values.type,
+    frequency: values.frequency,
+    dayOfWeek: values.dayOfWeek,
+    dayOfMonth: values.dayOfMonth,
+    time: values.time,
+    notify: values.notify,
+  };
+}
+
+function getFormError(error: unknown, t: ReturnType<typeof useTranslations<"schedules">>) {
+  if (error instanceof ApiError) {
+    switch (error.message) {
+      case "limit":
+        return t("form.errors.limit", {
+          limit: SCHEDULE_LIMIT,
+        });
+
+      case "duplicate":
+        return t("form.errors.duplicate");
+    }
+  }
+
+  return t("form.errors.generic");
+}
+
+function FormSection({
+  icon,
+  title,
+  description,
+  children,
+  className,
+}: {
+  icon: "calendar" | "clock" | "info";
+  title: string;
+  description?: string;
+  children: ReactNode;
+  className?: string;
+}) {
+  return (
+    <section className={cn("border-border bg-surface min-w-0 rounded-xl border p-4 sm:p-5", className)}>
+      <div className="mb-5 flex items-start gap-3">
+        <span className="border-primary/15 bg-primary/10 text-primary-bright flex size-10 shrink-0 items-center justify-center rounded-xl border">
+          <Icon name={icon} />
+        </span>
+
+        <div className="min-w-0">
+          <h3 className="text-foreground font-semibold">{title}</h3>
+
+          {description && <p className="text-muted-foreground mt-1 text-sm leading-relaxed">{description}</p>}
+        </div>
+      </div>
+
+      {children}
+    </section>
+  );
+}
+
+function FormField({ label, htmlFor, children }: { label: string; htmlFor: string; children: ReactNode }) {
+  return (
+    <div className="min-w-0">
+      <label className="text-foreground mb-2 block text-sm font-semibold" htmlFor={htmlFor}>
+        {label}
+      </label>
+
+      {children}
+    </div>
+  );
+}
+
+function FormError({ message }: { message?: string }) {
+  if (!message) return null;
+
+  return (
+    <div className="border-destructive/20 bg-destructive/10 text-danger-text flex items-start gap-2.5 rounded-lg border px-3.5 py-3 text-sm" role="alert">
+      <Icon name="alert" />
+      <span>{message}</span>
+    </div>
+  );
+}
+
+function FormHint({ children }: { children: ReactNode }) {
+  return <p className="text-muted-foreground mt-2 text-xs leading-relaxed">{children}</p>;
+}
+
+function TargetField({ register, schedule }: { register: ReturnType<typeof useForm<ScheduleFormValues>>["register"]; schedule?: Schedule }) {
+  const t = useTranslations("schedules");
+
+  const { domains } = useVerifiedDomains();
+
+  const hosts = schedule && !domains.includes(schedule.host) ? [schedule.host, ...domains] : domains;
+
+  return (
+    <div>
+      <FormField label={t("form.target")} htmlFor="schedule-host">
+        <select id="schedule-host" className={cn(selectClass, "w-full")} {...register("host")}>
+          {hosts.map((host) => (
+            <option key={host} value={host}>
+              {host}
+            </option>
+          ))}
+        </select>
+      </FormField>
+
+      <FormHint>
+        {t("form.verifiedOnly")}{" "}
+        <Link className="text-primary-bright inline-flex items-center gap-1 font-medium hover:underline" href="/scans/new">
+          {t("form.verifyAnother")}
+        </Link>
+      </FormHint>
+    </div>
+  );
+}
+
+function ScanTypeField({ control }: { control: ReturnType<typeof useForm<ScheduleFormValues>>["control"] }) {
+  const t = useTranslations("schedules");
+  const ts = useTranslations("scans.types");
+
+  const selectedType = useWatch({
+    control,
+    name: "type",
+  });
+
+  return (
+    <div>
+      <span className="text-foreground mb-2 block text-sm font-semibold" id="schedule-type-label">
+        {t("form.scanType")}
+      </span>
+
+      <Controller
+        control={control}
+        name="type"
+        render={({ field }) => (
+          <div className={cn(pillTabsClass, "m-0 w-full flex-wrap")} role="group" aria-labelledby="schedule-type-label">
+            {SCAN_TYPES.map((type) => (
+              <button
+                key={type}
+                type="button"
+                className={cn(
+                  pillTabVariants({
+                    active: field.value === type,
+                  }),
+                  "flex-1",
+                )}
+                aria-pressed={field.value === type}
+                onClick={() => field.onChange(type)}
+              >
+                {ts(type)}
+              </button>
+            ))}
+          </div>
+        )}
+      />
+
+      {selectedType === "Deep" && <FormHint>{t("form.deepNote")}</FormHint>}
+    </div>
+  );
+}
+
+function FrequencyField({
+  register,
+  control,
+}: {
+  register: ReturnType<typeof useForm<ScheduleFormValues>>["register"];
+  control: ReturnType<typeof useForm<ScheduleFormValues>>["control"];
+}) {
+  const t = useTranslations("schedules");
+
+  const { weekdayLong } = useScheduleFormat();
+
+  const frequency = useWatch({
+    control,
+    name: "frequency",
+  });
+
+  return (
+    <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+      <FormField label={t("form.repeats")} htmlFor="schedule-frequency">
+        <select id="schedule-frequency" className={cn(selectClass, "w-full")} {...register("frequency")}>
+          <option value="Daily">{t("form.frequency.Daily")}</option>
+
+          <option value="Weekly">{t("form.frequency.Weekly")}</option>
+
+          <option value="Monthly">{t("form.frequency.Monthly")}</option>
+        </select>
+      </FormField>
+
+      {frequency !== "Daily" && (
+        <FormField label={t("form.on")} htmlFor="schedule-day">
+          {frequency === "Weekly" ? (
+            <select
+              id="schedule-day"
+              className={cn(selectClass, "w-full")}
+              {...register("dayOfWeek", {
+                valueAsNumber: true,
+              })}
+            >
+              {WEEKDAYS.map((day) => (
+                <option key={day} value={day}>
+                  {weekdayLong(day)}
+                </option>
+              ))}
+            </select>
+          ) : (
+            <select
+              id="schedule-day"
+              className={cn(selectClass, "w-full")}
+              {...register("dayOfMonth", {
+                valueAsNumber: true,
+              })}
+            >
+              {DAYS_OF_MONTH.map((day) => (
+                <option key={day} value={day}>
+                  {t("form.dayN", { day })}
+                </option>
+              ))}
+            </select>
+          )}
+        </FormField>
+      )}
+    </div>
+  );
+}
+
+function TimeField({ register, error }: { register: ReturnType<typeof useForm<ScheduleFormValues>>["register"]; error?: string }) {
+  const t = useTranslations("schedules");
+  const validation = useValidationMessage();
+
+  return (
+    <div>
+      <FormField label={t("form.time")} htmlFor="schedule-time">
+        <input id="schedule-time" className="tf w-full" type="time" aria-invalid={Boolean(error)} {...register("time")} />
+      </FormField>
+
+      <FormHint>{t("form.timezone")}</FormHint>
+
+      <FormError message={error ? validation(error) : undefined} />
+    </div>
+  );
+}
+
+function NotificationFields({ register }: { register: ReturnType<typeof useForm<ScheduleFormValues>>["register"] }) {
+  const t = useTranslations("schedules");
+
+  return (
+    <fieldset className="space-y-4">
+      <legend className="sr-only">{t("form.notify.done")}</legend>
+
+      {NOTIFICATION_KEYS.map((key) => {
+        const description = key === "alert" || key === "cmp" ? t(`form.notify.${key}Sub`) : undefined;
+
+        return (
+          <label
+            className="border-border bg-surface-raised/50 hover:border-border-strong flex cursor-pointer items-center justify-between gap-4 rounded-lg border p-3.5 transition-colors"
+            key={key}
+          >
+            <span className="min-w-0">
+              <span className="text-foreground block text-sm font-medium">{t(`form.notify.${key}`)}</span>
+
+              {description && <small className="text-muted-foreground mt-1 block text-xs leading-relaxed">{description}</small>}
+            </span>
+
+            <input type="checkbox" className={switchClass} {...register(`notify.${key}`)} />
+          </label>
+        );
+      })}
+    </fieldset>
+  );
+}
+
+function ScheduleInfo({ frequency }: { frequency: ScheduleFormValues["frequency"] }) {
+  const t = useTranslations("schedules");
+
+  return (
+    <div className="border-primary/15 bg-primary/5 rounded-xl border p-4">
+      <div className="text-foreground flex items-center gap-2 text-sm font-semibold">
+        <Icon name="info" />
+        {t("form.timezone")}
+      </div>
+
+      <p className="text-muted-foreground mt-2 text-sm leading-relaxed">
+        {frequency === "Daily" ? t("form.frequency.Daily") : frequency === "Weekly" ? t("form.frequency.Weekly") : t("form.frequency.Monthly")}
+      </p>
+    </div>
+  );
+}
+
+function ScheduleFormActions({ isPending }: { isPending: boolean }) {
+  const t = useTranslations("schedules");
+  const tc = useTranslations("common");
+
+  return (
+    <div className="border-border flex flex-col-reverse gap-3 border-t pt-5 sm:flex-row sm:justify-end">
+      <Link
+        className={cn(
+          buttonVariants({
+            variant: "outline",
+            size: "default",
+          }),
+          "w-full sm:w-auto",
+        )}
+        href="/schedules"
+      >
+        {tc("actions.cancel")}
+      </Link>
+
+      <Button type="submit" variant="primary" size="default" className="w-full sm:w-auto" loading={isPending}>
+        <Icon name="calendar" />
+        {t("form.save")}
+      </Button>
+    </div>
+  );
 }
 
 export function ScheduleForm({ schedule }: { schedule?: Schedule }) {
   const t = useTranslations("schedules");
-  const tc = useTranslations("common");
-  const ts = useTranslations("scans.types");
-  const validation = useValidationMessage();
-  const { weekdayLong, formatRun } = useScheduleFormat();
+
   const router = useRouter();
+
   const save = useSaveSchedule();
-  const { domains, isVerified } = useVerifiedDomains();
+
+  const { isVerified } = useVerifiedDomains();
+
+  const { formatRun } = useScheduleFormat();
+
   const [formError, setFormError] = useState<string | null>(null);
-  const { register, handleSubmit, control, formState } = useForm<ScheduleFormValues>({
+
+  const {
+    register,
+    handleSubmit,
+    control,
+    formState: { errors },
+  } = useForm<ScheduleFormValues>({
     resolver: zodResolver(scheduleSchema),
-    defaultValues: schedule ? { ...schedule, host: schedule.host } : SCHEDULE_DEFAULTS,
+    defaultValues: schedule
+      ? {
+          ...SCHEDULE_DEFAULTS,
+          ...schedule,
+          notify: {
+            ...SCHEDULE_DEFAULTS.notify,
+            ...schedule.notify,
+          },
+        }
+      : SCHEDULE_DEFAULTS,
   });
-  const frequency = useWatch({ control, name: "frequency" });
-  const type = useWatch({ control, name: "type" });
-  const hosts = schedule && !domains.includes(schedule.host) ? [schedule.host, ...domains] : domains;
+
+  const frequency = useWatch({
+    control,
+    name: "frequency",
+  });
 
   const onSubmit = handleSubmit((values) => {
     setFormError(null);
-    if (!isVerified(values.host)) return setFormError(t("form.errors.unverified"));
+
+    if (!isVerified(values.host)) {
+      setFormError(t("form.errors.unverified"));
+      return;
+    }
+
     save.mutate(
-      { id: schedule?.id, input: toInput(values) },
+      {
+        id: schedule?.id,
+        input: toScheduleInput(values),
+      },
       {
         onSuccess: () => {
           const next = nextRun(values);
-          toast.success(schedule ? t("toasts.updated") : t("toasts.created", { when: next ? formatRun(next) : "" }));
+
+          toast.success(
+            schedule
+              ? t("toasts.updated")
+              : t("toasts.created", {
+                  when: next ? formatRun(next) : "",
+                }),
+          );
+
           router.push("/schedules");
         },
+
         onError: (error) => {
-          if (error instanceof ApiError && error.message === "limit") setFormError(t("form.errors.limit", { limit: SCHEDULE_LIMIT }));
-          else if (error instanceof ApiError && error.message === "duplicate") setFormError(t("form.errors.duplicate"));
-          else setFormError(t("form.errors.generic"));
+          setFormError(getFormError(error, t));
         },
       },
     );
   });
 
-  const toggles = [
-    { key: "done", title: t("form.notify.done"), sub: undefined },
-    { key: "alert", title: t("form.notify.alert"), sub: t("form.notify.alertSub") },
-    { key: "cmp", title: t("form.notify.cmp"), sub: t("form.notify.cmpSub") },
-  ] as const;
-
   return (
-    <form className={cn(cardVariants(), "max-w-[720px] flex flex-col gap-4.5")} noValidate onSubmit={onSubmit}>
-      <div className={cn(cardHeaderVariants(), "mb-0")}>
-        <h3>
+    <form className={cn(cardVariants(), "mx-auto flex w-full max-w-5xl flex-col gap-6 p-4 sm:p-6 lg:p-7")} noValidate onSubmit={onSubmit}>
+      <header className={cn(cardHeaderVariants(), "border-border mb-0 flex items-start gap-4 border-b pb-5")}>
+        <span className="border-primary/20 bg-primary/10 text-primary-bright flex size-12 shrink-0 items-center justify-center rounded-xl border">
           <Icon name="calendar" />
-          {schedule ? t("form.editTitle") : t("form.newTitle")}
-        </h3>
-      </div>
-
-      <div>
-        <label className="lbl mb-2 block font-semibold" htmlFor="sh">
-          {t("form.target")}
-        </label>
-        <select className={selectClass} id="sh" {...register("host")}>
-          {hosts.map((h) => (
-            <option key={h} value={h}>
-              {h}
-            </option>
-          ))}
-        </select>
-        <p className="text-muted-foreground text-[12.5px] mt-1.5">
-          {t("form.verifiedOnly")}{" "}
-          <Link className="link inline-flex items-center gap-1 text-[12.5px] font-medium text-primary-bright hover:underline" href="/scans/new">
-            {t("form.verifyAnother")}
-          </Link>
-        </p>
-      </div>
-
-      <div>
-        <span className="lbl mb-2 block font-semibold" id="stype">
-          {t("form.scanType")}
         </span>
-        <Controller
-          control={control}
-          name="type"
-          render={({ field }) => (
-            <div className={cn(pillTabsClass, "m-0")} role="group" aria-labelledby="stype">
-              {(["Quick", "Standard", "Deep"] as const).map((x) => (
-                <button key={x} type="button" className={pillTabVariants({ active: field.value === x })} aria-pressed={field.value === x} onClick={() => field.onChange(x)}>
-                  {ts(x)}
-                </button>
-              ))}
+
+        <div className="min-w-0">
+          <h2 className="text-foreground text-lg font-bold sm:text-xl">{schedule ? t("form.editTitle") : t("form.newTitle")}</h2>
+
+          <p className="text-muted-foreground mt-1 text-sm leading-relaxed">{t("form.verifiedOnly")}</p>
+        </div>
+      </header>
+
+      <div className="grid min-w-0 grid-cols-1 items-start gap-5 lg:grid-cols-[minmax(0,1fr)_minmax(260px,0.75fr)]">
+        <div className="flex min-w-0 flex-col gap-5">
+          <FormSection icon="calendar" title={t("form.target")}>
+            <TargetField register={register} schedule={schedule} />
+          </FormSection>
+
+          <FormSection icon="info" title={t("form.scanType")}>
+            <ScanTypeField control={control} />
+          </FormSection>
+
+          <FormSection icon="clock" title={t("form.repeats")}>
+            <div className="space-y-5">
+              <FrequencyField register={register} control={control} />
+
+              <div className="border-border border-t pt-4">
+                <TimeField register={register} error={errors.time?.message} />
+              </div>
+
+              <ScheduleInfo frequency={frequency} />
             </div>
-          )}
-        />
-        {type === "Deep" ? (
-          <p className="text-muted-foreground text-[12.5px] mt-1.5">
-            {t("form.deepNote")}
-          </p>
-        ) : null}
-      </div>
-
-      <div className="grid-cols-2">
-        <div>
-          <label className="lbl mb-2 block font-semibold" htmlFor="sf">
-            {t("form.repeats")}
-          </label>
-          <select className={selectClass} id="sf" {...register("frequency")}>
-            <option value="Daily">{t("form.frequency.Daily")}</option>
-            <option value="Weekly">{t("form.frequency.Weekly")}</option>
-            <option value="Monthly">{t("form.frequency.Monthly")}</option>
-          </select>
+          </FormSection>
         </div>
-        {frequency === "Weekly" ? (
-          <div>
-            <label className="lbl mb-2 block font-semibold" htmlFor="sd">
-              {t("form.on")}
-            </label>
-            <select className={selectClass} id="sd" {...register("dayOfWeek", { valueAsNumber: true })}>
-              {WEEKDAYS.map((d) => (
-                <option key={d} value={d}>
-                  {weekdayLong(d)}
-                </option>
-              ))}
-            </select>
-          </div>
-        ) : frequency === "Monthly" ? (
-          <div>
-            <label className="lbl mb-2 block font-semibold" htmlFor="sd">
-              {t("form.on")}
-            </label>
-            <select className={selectClass} id="sd" {...register("dayOfMonth", { valueAsNumber: true })}>
-              {DAYS_OF_MONTH.map((d) => (
-                <option key={d} value={d}>
-                  {t("form.dayN", { day: d })}
-                </option>
-              ))}
-            </select>
-          </div>
-        ) : null}
-      </div>
 
-      <div>
-        <label className="lbl mb-2 block font-semibold" htmlFor="stime">
-          {t("form.time")}
-        </label>
-        <input className="tf w-full max-w-[220px]" type="time" id="stime" aria-invalid={formState.errors.time ? true : undefined} {...register("time")} />
-        <p className="text-muted-foreground text-[12.5px] mt-1.5">
-          {t("form.timezone")}
-        </p>
-        {formState.errors.time ? (
-          <div className="help-err mt-2 flex items-center gap-2 text-sm text-danger-text" role="alert">
-            <Icon name="alert" />
-            {validation(formState.errors.time.message)}
-          </div>
-        ) : null}
-      </div>
-
-      <div className="tgs grid gap-3 border-t border-border pt-3">
-        {toggles.map((t) => (
-          <label className="switch flex items-center justify-between gap-3.5" key={t.key}>
-            <span>
-              {t.title}
-              {t.sub ? (
-                <small className={cn("text-muted-foreground", "block font-normal")}>
-                  {t.sub}
-                </small>
-              ) : null}
-            </span>
-            <input type="checkbox" className={switchClass} {...register(`notify.${t.key}`)} />
-          </label>
-        ))}
-      </div>
-
-      {formError ? (
-        <div className="help-err mt-2 flex items-center gap-2 text-sm text-danger-text" role="alert">
-          <Icon name="alert" />
-          {formError}
+        <div className="flex min-w-0 flex-col gap-5">
+          <FormSection icon="info" title={t("form.notify.done")} description={t("form.timezone")}>
+            <NotificationFields register={register} />
+          </FormSection>
         </div>
-      ) : null}
-
-      <div className="flex gap-2.5 justify-end flex-wrap">
-        <Link className={buttonVariants({ variant: "outline", size: "sm" })} href="/schedules">
-          {tc("actions.cancel")}
-        </Link>
-        <Button type="submit" variant="primary" size="sm" loading={save.isPending}>
-          {t("form.save")}
-        </Button>
       </div>
+
+      <FormError message={formError ?? undefined} />
+
+      <ScheduleFormActions isPending={save.isPending} />
     </form>
   );
 }

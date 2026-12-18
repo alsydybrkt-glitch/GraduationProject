@@ -1,4 +1,4 @@
-export type AdminRole = "Admin" | "User";
+export type AdminRole = "Admin" | "User" | "Customer";
 export type AdminUserStatus = "Active" | "Suspended" | "Unverified";
 
 export interface AdminUser {

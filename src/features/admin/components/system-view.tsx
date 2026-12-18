@@ -2,174 +2,365 @@
 
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useFormatter, useTranslations } from "next-intl";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useForm } from "react-hook-form";
 import { toast } from "sonner";
 
+import { ResponsiveGrid } from "@/components/layouts/responsive-grid";
 import { Button } from "@/components/ui/button";
+import { cardVariants, cardHeaderVariants } from "@/components/ui/card";
 import { Dialog, DialogClose, DialogContent, DialogDescription, DialogTitle } from "@/components/ui/dialog";
+import { fieldVariants } from "@/components/ui/input";
 import { Icon } from "@/components/ui/icon";
+import { switchClass } from "@/components/ui/switch";
+import { cn } from "@/lib/utils/cn";
 import { useValidationMessage } from "@/hooks/use-validation-message";
 
 import { useCheckRules, useSaveLimits, useSetMaintenance, useSystemState } from "../hooks/use-admin";
+
 import { limitsSchema, type LimitsFormValues } from "../schemas/admin-dialog.schema";
-import type { PlatformLimits } from "../types/admin.types";
+
+import type { PlatformLimits, ServiceHealth } from "../types/admin.types";
+
 import { ServicePill } from "./admin-pills";
 import { AdminQuery } from "./admin-states";
-import { cardVariants, cardHeaderVariants } from "@/components/ui/card";
-import { cn } from "@/lib/utils/cn";
-import { switchClass } from "@/components/ui/switch";
-import { fieldVariants } from "@/components/ui/input";
-import { ResponsiveGrid } from "@/components/layouts/responsive-grid";
 
-export function SystemView() {
+/* -------------------------------------------------------------------------- */
+/* Shared Styles                                                              */
+/* -------------------------------------------------------------------------- */
+
+const PANEL_CLASS = cn(cardVariants(), "min-w-0 p-3.5 sm:p-5");
+
+const PANEL_HEADER_CLASS = cn(cardHeaderVariants(), "mb-3 flex flex-wrap items-center justify-between gap-3");
+
+const PANEL_TITLE_CLASS = "flex min-w-0 items-center gap-2 text-base font-semibold text-text-strong";
+
+/* -------------------------------------------------------------------------- */
+/* Service Cards                                                              */
+/* -------------------------------------------------------------------------- */
+
+function ServiceCard({ service }: { service: ServiceHealth }) {
   const t = useTranslations("dashboard.admin");
-  const ts = useTranslations("dashboard.admin.system");
-  const tc = useTranslations("common.actions");
-  const format = useFormatter();
-  const query = useSystemState();
-  const maintenance = useSetMaintenance();
-  const rules = useCheckRules();
-  const [confirming, setConfirming] = useState(false);
 
   return (
-    <AdminQuery query={query} variant="cards">
-      {(system) => (
-        <>
-          <ResponsiveGrid columns={{ base: 1, md: 2, wide: 3 }}>
-            {system.services.map((v) => (
-              <div className={cn(cardVariants(), "svc [&_small]:text-muted-foreground flex min-w-0 flex-col gap-1.5 [&_b]:text-[15px]")} key={v.key}>
-                <div className="top flex items-center justify-between gap-2">
-                  <b>{t(`services.${v.key}.name`)}</b>
-                  <ServicePill value={v.state} />
-                </div>
-                <small>{t(`services.${v.key}.line1`, v.values)}</small>
-                <small>{t(`services.${v.key}.line2`, v.values)}</small>
-              </div>
-            ))}
-          </ResponsiveGrid>
+    <article className={cn(PANEL_CLASS, "flex flex-col gap-3")}>
+      <div className="flex min-w-0 items-center justify-between gap-3">
+        <h3 className="text-text-strong min-w-0 text-sm font-semibold sm:text-base">{t(`services.${service.key}.name`)}</h3>
 
-          <div className="split-eq max-wide:grid-cols-[minmax(0,1fr)] grid grid-cols-2 gap-3.5 max-sm:gap-2.5">
-            <div className={cardVariants()}>
-              <div className={cardHeaderVariants()}>
-                <h3>
-                  <Icon name="gear" />
-                  {ts("maintenance.title")}
-                </h3>
-              </div>
-              <div className="switch flex items-center justify-between gap-3.5">
-                <div>
-                  <b>{system.maintenance ? ts("maintenance.on") : ts("maintenance.off")}</b>
-                  <p className="text-muted-foreground mt-0.5 text-sm">{ts("maintenance.description")}</p>
-                </div>
-                <input
-                  type="checkbox"
-                  className={switchClass}
-                  checked={system.maintenance}
-                  readOnly
-                  aria-label={ts("maintenance.aria")}
-                  onClick={(e) => {
-                    e.preventDefault();
-                    setConfirming(true);
-                  }}
-                />
-              </div>
-            </div>
-            <div className={cardVariants()}>
-              <div className={cardHeaderVariants()}>
-                <h3>
-                  <Icon name="shield" />
-                  {ts("rules.title")}
-                </h3>
-              </div>
-              <div className="kv border-border/50 [&>span:first-child]:text-muted-foreground flex justify-between gap-3 border-b py-[9px] last:border-0 max-sm:py-[7px] [&>span:last-child]:min-w-0 [&>span:last-child]:text-end [&>span:last-child]:[overflow-wrap:anywhere]">
-                <span>{ts("rules.updated")}</span>
-                <span>{format.dateTime(new Date("2025-01-18T00:00:00Z"), "date")}</span>
-              </div>
-              <div className="kv border-border/50 [&>span:first-child]:text-muted-foreground flex justify-between gap-3 border-b py-[9px] last:border-0 max-sm:py-[7px] [&>span:last-child]:min-w-0 [&>span:last-child]:text-end [&>span:last-child]:[overflow-wrap:anywhere]">
-                <span>{ts("rules.checks")}</span>
-                <span>{ts("rules.checksValue")}</span>
-              </div>
-              <Button className="mt-3" size="sm" loading={rules.isPending} onClick={() => rules.mutate(undefined, { onSuccess: () => toast.success(ts("rules.upToDate")) })}>
-                <Icon name="refresh" /> {rules.isPending ? ts("rules.checking") : ts("rules.check")}
-              </Button>
-            </div>
-          </div>
+        <ServicePill value={service.state} />
+      </div>
 
-          <LimitsCard limits={system.limits} />
+      <div className="border-border/60 flex flex-col gap-1.5 border-t pt-3">
+        <p className="text-muted-foreground text-xs leading-relaxed sm:text-sm">{t(`services.${service.key}.line1`, service.values)}</p>
 
-          <Dialog open={confirming} onOpenChange={setConfirming}>
-            <DialogContent>
-              <DialogTitle>{system.maintenance ? ts("maintenance.dialogOffTitle") : ts("maintenance.dialogOnTitle")}</DialogTitle>
-              <DialogDescription>{system.maintenance ? ts("maintenance.dialogOffBody") : ts("maintenance.dialogOnBody")}</DialogDescription>
-              <div className="flex flex-wrap justify-end gap-2.5">
-                <DialogClose asChild>
-                  <Button size="sm">{tc("cancel")}</Button>
-                </DialogClose>
-                <Button
-                  size="sm"
-                  variant={system.maintenance ? "primary" : "danger"}
-                  loading={maintenance.isPending}
-                  onClick={() =>
-                    maintenance.mutate(!system.maintenance, {
-                      onSuccess: () => {
-                        toast.success(system.maintenance ? ts("maintenance.isOff") : ts("maintenance.isOn"));
-                        setConfirming(false);
-                      },
-                    })
-                  }
-                >
-                  {system.maintenance ? ts("maintenance.turnOff") : ts("maintenance.turnOn")}
-                </Button>
-              </div>
-            </DialogContent>
-          </Dialog>
-        </>
-      )}
-    </AdminQuery>
+        <p className="text-muted-foreground text-xs leading-relaxed sm:text-sm">{t(`services.${service.key}.line2`, service.values)}</p>
+      </div>
+    </article>
   );
 }
+
+function ServicesSection({ services }: { services: ServiceHealth[] }) {
+  return (
+    <ResponsiveGrid columns={{ base: 1, xs: 2, wide: 3 }}>
+      {services.map((service) => (
+        <ServiceCard key={service.key} service={service} />
+      ))}
+    </ResponsiveGrid>
+  );
+}
+
+/* -------------------------------------------------------------------------- */
+/* Maintenance                                                                */
+/* -------------------------------------------------------------------------- */
+
+type MaintenanceSectionProps = {
+  enabled: boolean;
+  loading: boolean;
+  onToggle: () => void;
+};
+
+function MaintenanceSection({ enabled, loading, onToggle }: MaintenanceSectionProps) {
+  const t = useTranslations("dashboard.admin.system");
+
+  return (
+    <section className={PANEL_CLASS}>
+      <div className={PANEL_HEADER_CLASS}>
+        <h2 className={PANEL_TITLE_CLASS}>
+          <Icon name="gear" className="text-primary-bright shrink-0" />
+          {t("maintenance.title")}
+        </h2>
+      </div>
+
+      <div className="flex min-w-0 items-center justify-between gap-4">
+        <div className="min-w-0">
+          <p className="text-text-strong text-sm font-semibold">{enabled ? t("maintenance.on") : t("maintenance.off")}</p>
+
+          <p className="text-muted-foreground mt-1 text-xs leading-relaxed sm:text-sm">{t("maintenance.description")}</p>
+        </div>
+
+        <input type="checkbox" role="switch" className={cn(switchClass, "shrink-0")} checked={enabled} disabled={loading} aria-label={t("maintenance.aria")} onChange={onToggle} />
+      </div>
+    </section>
+  );
+}
+
+/* -------------------------------------------------------------------------- */
+/* Rules                                                                      */
+/* -------------------------------------------------------------------------- */
+
+function RulesSection({ loading, onCheck }: { loading: boolean; onCheck: () => void }) {
+  const t = useTranslations("dashboard.admin.system.rules");
+  const format = useFormatter();
+
+  const rulesDate = format.dateTime(new Date("2025-01-18T00:00:00Z"), "date");
+
+  return (
+    <section className={PANEL_CLASS}>
+      <div className={PANEL_HEADER_CLASS}>
+        <h2 className={PANEL_TITLE_CLASS}>
+          <Icon name="shield" className="text-primary-bright shrink-0" />
+          {t("title")}
+        </h2>
+      </div>
+
+      <div className="divide-border/60 divide-y">
+        <InfoRow label={t("updated")} value={rulesDate} />
+
+        <InfoRow label={t("checks")} value={t("checksValue")} />
+      </div>
+
+      <Button className="mt-4 w-full sm:w-auto" size="sm" loading={loading} disabled={loading} onClick={onCheck}>
+        <Icon name="refresh" />
+        {loading ? t("checking") : t("check")}
+      </Button>
+    </section>
+  );
+}
+
+/* -------------------------------------------------------------------------- */
+/* Shared Information Row                                                     */
+/* -------------------------------------------------------------------------- */
+
+function InfoRow({ label, value }: { label: string; value: string }) {
+  return (
+    <div className="flex min-w-0 items-start justify-between gap-3 py-3 first:pt-0 last:pb-0">
+      <span className="text-muted-foreground text-sm">{label}</span>
+
+      <span className="text-text-strong min-w-0 text-end text-sm font-medium [overflow-wrap:anywhere]">{value}</span>
+    </div>
+  );
+}
+
+/* -------------------------------------------------------------------------- */
+/* Platform Limits                                                            */
+/* -------------------------------------------------------------------------- */
 
 const FIELDS: (keyof PlatformLimits)[] = ["concurrentScans", "requestsPerSecond", "retentionDays", "resetExpiryMinutes"];
 
 function LimitsCard({ limits }: { limits: PlatformLimits }) {
-  const ts = useTranslations("dashboard.admin.system.limits");
+  const t = useTranslations("dashboard.admin.system.limits");
+  const tc = useTranslations("common.actions");
+
   const validation = useValidationMessage();
   const save = useSaveLimits();
-  const { register, handleSubmit, formState } = useForm<LimitsFormValues>({ resolver: zodResolver(limitsSchema), defaultValues: limits });
+
+  const {
+    register,
+    handleSubmit,
+    reset,
+    formState: { errors, isDirty },
+  } = useForm<LimitsFormValues>({
+    resolver: zodResolver(limitsSchema),
+    defaultValues: limits,
+  });
+
+  // Keep form values synchronized with updated server data.
+  useEffect(() => {
+    reset(limits);
+  }, [limits, reset]);
+
+  const onSubmit = handleSubmit((values) => {
+    if (save.isPending) return;
+
+    save.mutate(values, {
+      onSuccess: () => {
+        toast.success(t("saved"));
+      },
+    });
+  });
 
   return (
-    <form className={cardVariants()} noValidate onSubmit={handleSubmit((values) => save.mutate(values, { onSuccess: () => toast.success(ts("saved")) }))}>
-      <div className={cardHeaderVariants()}>
-        <h3>
-          <Icon name="sliders" />
-          {ts("title")}
-        </h3>
-        <span className="text-muted-foreground text-xs">{ts("prototype")}</span>
+    <form className={PANEL_CLASS} noValidate onSubmit={onSubmit}>
+      <div className={PANEL_HEADER_CLASS}>
+        <h2 className={PANEL_TITLE_CLASS}>
+          <Icon name="sliders" className="text-primary-bright shrink-0" />
+          {t("title")}
+        </h2>
+
+        <span className="border-border bg-surface text-muted-foreground rounded-full border px-2.5 py-1 text-[11px] font-medium">{t("prototype")}</span>
       </div>
-      <div className="grid-cols-2">
-        {FIELDS.map((name) => (
-          <div key={name}>
-            <label className="lbl mb-2 block font-semibold" htmlFor={name}>
-              {ts(`fields.${name}`)}
-            </label>
-            <label className={fieldVariants({ invalid: !!formState.errors[name] })}>
-              <input id={name} inputMode="numeric" aria-invalid={formState.errors[name] ? true : undefined} {...register(name, { valueAsNumber: true })} />
-            </label>
-            {formState.errors[name] ? (
-              <div className="help-err text-danger-text mt-2 flex items-center gap-2 text-sm" role="alert">
-                <Icon name="alert" />
-                {validation(formState.errors[name]?.message)}
+
+      <div className="grid min-w-0 grid-cols-1 gap-4 sm:grid-cols-2">
+        {FIELDS.map((name) => {
+          const error = errors[name];
+
+          return (
+            <div key={name} className="min-w-0">
+              <label className="text-text-strong mb-2 block text-sm font-semibold" htmlFor={name}>
+                {t(`fields.${name}`)}
+              </label>
+
+              <div
+                className={fieldVariants({
+                  invalid: !!error,
+                })}
+              >
+                <input
+                  id={name}
+                  type="number"
+                  inputMode="numeric"
+                  className="w-full min-w-0"
+                  aria-invalid={error ? true : undefined}
+                  aria-describedby={error ? `${name}-error` : undefined}
+                  {...register(name, {
+                    valueAsNumber: true,
+                  })}
+                />
               </div>
-            ) : null}
-          </div>
-        ))}
+
+              {error && (
+                <p id={`${name}-error`} className="text-danger-text mt-2 flex items-start gap-2 text-xs leading-relaxed" role="alert">
+                  <Icon name="alert" className="mt-0.5 shrink-0" />
+
+                  {validation(error.message)}
+                </p>
+              )}
+            </div>
+          );
+        })}
       </div>
-      <div className="mt-3.5">
-        <Button type="submit" variant="primary" loading={save.isPending}>
-          {ts("save")}
+
+      <div className="border-border/60 mt-5 flex flex-wrap items-center justify-end gap-2 border-t pt-4">
+        <Button type="button" size="sm" variant="outline" disabled={!isDirty || save.isPending} onClick={() => reset(limits)}>
+          {tc("reset")}
+        </Button>
+
+        <Button type="submit" size="sm" variant="primary" loading={save.isPending} disabled={!isDirty || save.isPending}>
+          <Icon name="check" />
+          {t("save")}
         </Button>
       </div>
     </form>
+  );
+}
+
+/* -------------------------------------------------------------------------- */
+/* Maintenance Dialog                                                         */
+/* -------------------------------------------------------------------------- */
+
+type MaintenanceDialogProps = {
+  open: boolean;
+  enabled: boolean;
+  loading: boolean;
+  onOpenChange: (open: boolean) => void;
+  onConfirm: () => void;
+};
+
+function MaintenanceDialog({ open, enabled, loading, onOpenChange, onConfirm }: MaintenanceDialogProps) {
+  const t = useTranslations("dashboard.admin.system");
+
+  return (
+    <Dialog
+      open={open}
+      onOpenChange={(nextOpen) => {
+        if (!loading) {
+          onOpenChange(nextOpen);
+        }
+      }}
+    >
+      <DialogContent>
+        <DialogTitle>{enabled ? t("maintenance.dialogOffTitle") : t("maintenance.dialogOnTitle")}</DialogTitle>
+
+        <DialogDescription>{enabled ? t("maintenance.dialogOffBody") : t("maintenance.dialogOnBody")}</DialogDescription>
+
+        <div className="flex flex-wrap justify-end gap-2.5 pt-2">
+          <DialogClose asChild>
+            <Button size="sm" variant="outline" disabled={loading}>
+              {useTranslations("common.actions")("cancel")}
+            </Button>
+          </DialogClose>
+
+          <Button size="sm" variant={enabled ? "primary" : "danger"} loading={loading} disabled={loading} onClick={onConfirm}>
+            {enabled ? t("maintenance.turnOff") : t("maintenance.turnOn")}
+          </Button>
+        </div>
+      </DialogContent>
+    </Dialog>
+  );
+}
+
+/* -------------------------------------------------------------------------- */
+/* Main View                                                                  */
+/* -------------------------------------------------------------------------- */
+
+export function SystemView() {
+  const ts = useTranslations("dashboard.admin.system");
+
+  const query = useSystemState();
+  const maintenance = useSetMaintenance();
+  const rules = useCheckRules();
+
+  const [confirming, setConfirming] = useState(false);
+
+  const handleMaintenance = (enabled: boolean) => {
+    if (maintenance.isPending) return;
+
+    maintenance.mutate(!enabled, {
+      onSuccess: () => {
+        toast.success(enabled ? ts("maintenance.isOff") : ts("maintenance.isOn"));
+
+        setConfirming(false);
+      },
+    });
+  };
+
+  const handleRulesCheck = () => {
+    if (rules.isPending) return;
+
+    rules.mutate(undefined, {
+      onSuccess: () => {
+        toast.success(ts("rules.upToDate"));
+      },
+    });
+  };
+
+  return (
+    <AdminQuery query={query} variant="cards">
+      {(system) => (
+        <div className="flex min-w-0 flex-col gap-(--card-gap)">
+          {/* Services */}
+          <ServicesSection services={system.services} />
+
+          {/* Maintenance & Rules */}
+          <ResponsiveGrid columns={{ base: 1, md: 2 }}>
+            <MaintenanceSection enabled={system.maintenance} loading={maintenance.isPending} onToggle={() => setConfirming(true)} />
+
+            <RulesSection loading={rules.isPending} onCheck={handleRulesCheck} />
+          </ResponsiveGrid>
+
+          {/* Platform Limits */}
+          <LimitsCard limits={system.limits} />
+
+          {/* Maintenance Confirmation */}
+          <MaintenanceDialog
+            open={confirming}
+            enabled={system.maintenance}
+            loading={maintenance.isPending}
+            onOpenChange={setConfirming}
+            onConfirm={() => handleMaintenance(system.maintenance)}
+          />
+        </div>
+      )}
+    </AdminQuery>
   );
 }

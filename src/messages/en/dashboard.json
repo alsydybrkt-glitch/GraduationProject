@@ -73,7 +73,8 @@
     },
     "roles": {
       "Admin": "Admin",
-      "User": "User"
+      "User": "User",
+      "Customer": "Customer"
     },
     "userStatus": {
       "Active": "Active",
@@ -210,6 +211,7 @@
       },
       "search": "Search actor, action or target",
       "searchAria": "Search audit log",
+      "reset": "Reset filters",
       "export": "Export CSV",
       "exported": "Audit log exported (CSV)",
       "category": "Category",
@@ -249,6 +251,11 @@
     },
     "scans": {
       "statusFilter": "Status filter",
+      "resetFilters": "Reset filters",
+      "pagination": {
+        "previous": "Previous page",
+        "next": "Next page"
+      },
       "columns": {
         "scan": "Scan",
         "user": "User",
@@ -275,8 +282,17 @@
       }
     },
     "users": {
+      "stats": {
+        "total": "Total users",
+        "active": "Active users",
+        "suspended": "Suspended users",
+        "unverified": "Unverified users"
+      },
+      "statistics": "User statistics",
       "search": "Search by name or email",
       "searchAria": "Search users",
+      "actionsAria": "Actions for {name}",
+      "resetFilters": "Reset filters",
       "role": "Role",
       "status": "Status",
       "columns": {
@@ -290,6 +306,11 @@
       },
       "never": "Never",
       "showing": "Showing {count} of {total} users",
+      "pagination": {
+        "showing": "Showing {start}–{end} of {total} users",
+        "previous": "Previous page",
+        "next": "Next page"
+      },
       "empty": {
         "title": "No users found",
         "description": "Try a different search or clear the filters."

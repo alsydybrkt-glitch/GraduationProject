@@ -22,13 +22,6 @@
     "system": "النظام",
     "auditLog": "سجل التدقيق"
   },
-  "mobile": {
-    "home": "الرئيسية",
-    "newScan": "فحص جديد",
-    "history": "السجل",
-    "results": "النتائج",
-    "more": "المزيد"
-  },
   "pages": {
     "dashboard": {
       "title": "لوحة التحكم"
@@ -116,7 +109,6 @@
   },
   "sidebar": {
     "label": "التنقل الرئيسي",
-    "quickNavigation": "التنقل السريع",
     "openMenu": "فتح القائمة",
     "closeMenu": "إغلاق القائمة",
     "helpDocs": "المساعدة والتوثيق",

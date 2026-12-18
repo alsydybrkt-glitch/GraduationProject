@@ -18,9 +18,6 @@ import { useScans } from "@/features/scans/hooks/use-scans";
 import { cn } from "@/lib/utils/cn";
 import { ResponsiveGrid } from "@/components/layouts/responsive-grid";
 
-// -----------------------------------------------------------------------------
-// Types
-// -----------------------------------------------------------------------------
 
 interface ReportCardProps {
   id: string;
@@ -30,9 +27,6 @@ interface ReportCardProps {
   findings: number;
 }
 
-// -----------------------------------------------------------------------------
-// Main Component
-// -----------------------------------------------------------------------------
 
 export function ReportsView() {
   const t = useTranslations("reports");
@@ -102,9 +96,7 @@ function ReportCard({ id, target, riskScore, startedAt, findings }: ReportCardPr
   );
 }
 
-// -----------------------------------------------------------------------------
-// Report Card Header
-// -----------------------------------------------------------------------------
+
 
 function ReportCardHeader({ id, riskScore }: { id: string; riskScore: number | null }) {
   return (
@@ -116,9 +108,6 @@ function ReportCardHeader({ id, riskScore }: { id: string; riskScore: number | n
   );
 }
 
-// -----------------------------------------------------------------------------
-// Report Metadata
-// -----------------------------------------------------------------------------
 
 function ReportMetadata({ startedAt, findings }: { startedAt: string; findings: number }) {
   const t = useTranslations("reports");
@@ -142,9 +131,6 @@ function ReportMetadata({ startedAt, findings }: { startedAt: string; findings: 
   );
 }
 
-// -----------------------------------------------------------------------------
-// Report Actions
-// -----------------------------------------------------------------------------
 
 function ReportActions({ id, onDownload }: { id: string; onDownload: () => void }) {
   const t = useTranslations("reports");

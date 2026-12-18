@@ -3,7 +3,6 @@ import type { IconName } from "@/components/ui/icon";
 import type navigation from "../messages/en/navigation.json";
 
 export type NavItemKey = keyof typeof navigation.items;
-export type MobileNavKey = keyof typeof navigation.mobile;
 export type PageKey = keyof typeof navigation.pages;
 
 /** The scan the "Scan Results" shortcut opens until the backend can tell us the latest completed scan. */
@@ -41,13 +40,6 @@ export const ADMIN_NAV: readonly NavItem[] = [
   { labelKey: "scanMonitor", href: "/admin/scans", icon: "scan", match: /^\/admin\/scans$/ },
   { labelKey: "system", href: "/admin/system", icon: "gear", match: /^\/admin\/system$/ },
   { labelKey: "auditLog", href: "/admin/audit", icon: "file", match: /^\/admin\/audit$/ },
-];
-
-export const MOBILE_NAV: readonly { labelKey: MobileNavKey; href: string; icon: IconName; match: RegExp }[] = [
-  { labelKey: "home", href: "/dashboard", icon: "home", match: MAIN_NAV[0].match },
-  { labelKey: "newScan", href: "/scans/new", icon: "scan", match: MAIN_NAV[1].match },
-  { labelKey: "history", href: "/scans/history", icon: "clock", match: MAIN_NAV[2].match },
-  { labelKey: "results", href: `/scans/${DEFAULT_RESULTS_SCAN_ID}/results`, icon: "file", match: MAIN_NAV[5].match },
 ];
 
 export interface PageMeta {
