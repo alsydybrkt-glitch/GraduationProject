@@ -58,7 +58,7 @@ export function LanguageSwitcher({ className, onLocaleChange }: LanguageSwitcher
         aria-label={`${t("label")}: ${currentLanguage.nativeName}`}
         aria-busy={pending}
         className={cn(
-          "group inline-flex h-9 items-center gap-1.5",
+          "group inline-flex h-9 items-center gap-1.5 max-xs:size-9 max-xs:justify-center max-xs:px-0",
           "border-border rounded-lg border",
           "bg-surface px-2.5",
           "text-foreground text-xs font-medium",
@@ -72,11 +72,11 @@ export function LanguageSwitcher({ className, onLocaleChange }: LanguageSwitcher
       >
         <Icon name="globe" className="text-muted-foreground group-hover:text-foreground size-3.5 shrink-0 transition-colors" />
 
-        <span lang={locale} className="whitespace-nowrap uppercase">
+        <span lang={locale} className="whitespace-nowrap uppercase max-xs:hidden">
           {locale}
         </span>
 
-        <Icon name="chevD" className={cn("text-muted-foreground size-3", "transition-transform duration-200", "group-data-[state=open]:rotate-180")} />
+        <Icon name="chevD" className={cn("text-muted-foreground size-3 max-xs:hidden", "transition-transform duration-200", "group-data-[state=open]:rotate-180")} />
       </DropdownMenuTrigger>
 
       <DropdownMenuContent
